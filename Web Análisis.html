@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esquema de Análisis Técnico de la Pieza Musical</title>
+
+  <!-- Tipografías editoriales: Playfair Display (títulos) e Inter (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind (paleta editorial andaluza y fuentes) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: '#FAF7F2',
+            parchment: '#F3EDE2',
+            burgundy: {
+              50: '#FDF2F4',
+              100: '#FCE7EA',
+              200: '#F6CFD6',
+              600: '#9E2A3B',
+              700: '#8B2635',
+              800: '#721E2B',
+              900: '#581721',
+            },
+            terracotta: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              600: '#C2592B',
+              700: '#9A3F1A',
+            },
+            ink: {
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-ivory text-ink-800 font-sans antialiased selection:bg-burgundy-200 selection:text-burgundy-900 overflow-x-hidden">
+
+  <!-- =====================================================================
+       BARRA SUPERIOR FIJA (TÍTULO, BUSCADOR Y CONTROLES GLOBALES)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Identidad / Marca -->
+        <div class="flex items-center justify-between gap-3">
+          <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-ivory flex items-center justify-center shadow-sm group-hover:bg-burgundy-800 transition-colors shrink-0">
+              <!-- Icono musical (Clave/Corchea) -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-serif text-lg sm:text-xl font-bold text-ink-900 leading-tight group-hover:text-burgundy-700 transition-colors">
+                Análisis Técnico Musical
+              </h1>
+              <p class="text-xs text-stone-500 hidden sm:block">
+                Guía interactiva de supuestos · Folclore andaluz y flamenco
+              </p>
+            </div>
+          </a>
+
+          <!-- Botones globales compactos en móvil -->
+          <div class="flex md:hidden items-center gap-1.5">
+            <button
+              type="button"
+              id="btn-expand-all-mobile"
+              class="px-2.5 py-2 rounded-lg text-xs font-medium bg-burgundy-50 text-burgundy-800 border border-burgundy-200 hover:bg-burgundy-100 active:scale-95 transition"
+              title="Desplegar todos los cuadros"
+            >
+              Abrir todo
+            </button>
+            <button
+              type="button"
+              id="btn-collapse-all-mobile"
+              class="px-2.5 py-2 rounded-lg text-xs font-medium bg-white text-ink-700 border border-stone-300 hover:bg-stone-100 active:scale-95 transition"
+              title="Contraer todos los cuadros"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+
+        <!-- Buscador en tiempo real + Botones globales (Desktop) -->
+        <div class="flex items-center gap-2.5 flex-1 md:max-w-2xl md:justify-end">
+          <div class="relative flex-1 max-w-md">
+            <label for="search-input" class="sr-only">Buscar en el esquema de análisis</label>
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-stone-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+              </svg>
+            </div>
+            <input
+              id="search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Buscar (ej. cadencia, romance, 6/8, requiebro...)"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-stone-300 text-sm text-ink-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-burgundy-700/30 focus:border-burgundy-700 transition shadow-inner"
+            />
+            <button
+              type="button"
+              id="btn-clear-search"
+              class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-burgundy-700 transition"
+              aria-label="Limpiar búsqueda"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Botones globales (Desktop) -->
+          <div class="hidden md:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="btn-expand-all"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-burgundy-700 text-ivory hover:bg-burgundy-800 shadow-sm active:scale-95 transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+              Desplegar todo
+            </button>
+            <button
+              type="button"
+              id="btn-collapse-all"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white text-ink-800 border border-stone-300 hover:bg-stone-100 shadow-sm active:scale-95 transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+              </svg>
+              Contraer todo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de estado de búsqueda -->
+      <div id="search-status" class="hidden mt-2 pt-2 border-t border-stone-200/70 flex items-center justify-between text-xs text-stone-600">
+        <span id="search-status-text" class="font-medium"></span>
+        <button type="button" id="btn-reset-search-link" class="text-burgundy-700 font-semibold hover:underline">
+          Mostrar todo el esquema
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación rápida horizontal (móvil y tablet) -->
+    <nav aria-label="Navegación rápida por secciones" class="lg:hidden border-t border-stone-200/80 bg-parchment/70">
+      <div id="mobile-nav-pills" class="flex items-center gap-1.5 overflow-x-auto px-4 py-2 no-scrollbar">
+        <!-- Se genera dinámicamente desde JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       CUERPO PRINCIPAL (ÍNDICE LATERAL STICKY + CONTENIDO)
+       ===================================================================== -->
+  <div id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+      <!-- Índice lateral fijo (Desktop) -->
+      <aside class="hidden lg:block w-64 shrink-0 sticky top-24">
+        <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-4">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone-100">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500">
+              Índice del esquema
+            </h2>
+            <span id="global-open-counter" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-parchment text-ink-700">
+              0 abiertos
+            </span>
+          </div>
+          <nav id="desktop-sidebar-nav" aria-label="Índice de apartados" class="space-y-1">
+            <!-- Se genera dinámicamente desde JS -->
+          </nav>
+
+          <div class="mt-4 pt-3 border-t border-stone-100 text-[11px] text-stone-500 leading-relaxed">
+            <p class="flex items-start gap-1.5">
+              <svg class="w-3.5 h-3.5 text-burgundy-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+              </svg>
+              <span>Pincha en cualquier cuadro para desplegar su contenido completo.</span>
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Columna principal de contenido -->
+      <main class="flex-1 min-w-0 w-full space-y-8">
+
+        <!-- Cabecera editorial introductoria -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-900 via-ink-800 to-burgundy-900 text-ivory p-6 sm:p-8 shadow-md">
+          <div class="relative z-10 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-amber-200 mb-4">
+              <span>Guía interactiva de estudio</span>
+              <span>•</span>
+              <span>Supuestos prácticos musicales</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight">
+              Esquema de Análisis Técnico de la Pieza Musical
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-stone-200/90 leading-relaxed">
+              Referencia completa para el análisis formal, estilístico, dinámico, textual, melódico-temático, armónico, rítmico y textural de repertorio musical, folclore andaluz y flamenco. Haz clic en cada tarjeta para desplegar sus definiciones, tablas y ejemplos.
+            </p>
+          </div>
+          <!-- Detalle decorativo sutil -->
+          <div class="pointer-events-none absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-burgundy-600/20 blur-2xl"></div>
+        </section>
+
+        <!-- =================================================================
+             BLOQUE INICIAL DESTACADO (SIEMPRE VISIBLE): CRITERIOS DE ANÁLISIS
+             ================================================================= -->
+        <section
+          id="criterios"
+          data-section-id="criterios"
+          class="scroll-mt-36 lg:scroll-mt-24 rounded-3xl bg-white border-2 border-burgundy-700/30 shadow-sm overflow-hidden"
+        >
+          <div class="bg-gradient-to-r from-burgundy-50 via-amber-50/60 to-ivory px-5 sm:px-7 py-4 border-b border-burgundy-200/60 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-burgundy-700 text-ivory flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-burgundy-700">
+                Principios fundamentales · Lectura previa
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">
+                Criterios de análisis y redacción de supuestos
+              </h2>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-4 searchable-block">
+            <div class="rounded-2xl bg-ivory/90 border border-stone-200 p-4 sm:p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-burgundy-700"></span>
+                <h3 class="font-semibold text-ink-900 text-sm sm:text-base">
+                  Extraer lo esencial de cada supuesto
+                </h3>
+              </div>
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Extraer de cada supuesto lo que lo hace especial, sus datos relevantes y los fallos cometidos al resolverlo previamente (identificar si tiene metáforas en la letra, procedencia, cadencia andaluza, estribillo flotante, etc.).
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50/60 border border-amber-200/80 p-4 sm:p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta-600"></span>
+                <h3 class="font-semibold text-ink-900 text-sm sm:text-base">
+                  Rigor y prudencia
+                </h3>
+              </div>
+              <p class="text-sm text-ink-700 leading-relaxed">
+                En información que no sepamos al 100 %, evitar afirmaciones categóricas para no «pillarnos los dedos» (por ejemplo: <em class="text-ink-900 font-medium">«Es previsiblemente de origen andaluz, pero podría ser de otra comunidad autónoma cercana o limítrofe»</em>).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contenedor dinámico para las 8 secciones principales -->
+        <div id="sections-container" class="space-y-10">
+          <!-- Renderizado completo desde JavaScript -->
+        </div>
+
+        <!-- Estado vacío cuando no hay resultados de búsqueda -->
+        <div id="empty-search-state" class="hidden rounded-3xl bg-white border border-stone-200 p-10 text-center shadow-sm">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-parchment text-stone-400 flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink-900">Sin coincidencias</h3>
+          <p class="mt-2 text-sm text-stone-500 max-w-md mx-auto">
+            No se ha encontrado ningún apartado o concepto que coincida con tu búsqueda. Prueba con otra palabra clave (por ejemplo: <em>romance</em>, <em>cadencia</em>, <em>amalgama</em> o <em>melismático</em>).
+          </p>
+          <button
+            type="button"
+            id="btn-empty-clear"
+            class="mt-5 px-4 py-2.5 rounded-xl bg-burgundy-700 text-ivory text-sm font-semibold hover:bg-burgundy-800 transition"
+          >
+            Limpiar búsqueda
+          </button>
+        </div>
+
+        <!-- Pie de página -->
+        <footer class="pt-6 pb-10 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+          <p>Esquema de Análisis Técnico de la Pieza Musical · Folclore Andaluz y Flamenco</p>
+          <a href="#top" class="inline-flex items-center gap-1 text-burgundy-700 font-semibold hover:underline">
+            Volver arriba
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DATOS COMPLETOS Y LÓGICA INTERACTIVA
+       ===================================================================== -->
+  <script>
+    /**
+     * Definición íntegra de las 8 secciones y todos sus subapartados desplegables.
+     * Cada objeto contiene toda la información teórica, ejemplos, notas y tablas.
+     */
+    const SECTIONS_DATA = [
+      /* ===================================================================
+         1. ANÁLISIS FORMAL
+         =================================================================== */
+      {
+        id: 'sec-1',
+        number: '1',
+        shortTitle: '1. Formal',
+        title: 'Análisis Formal',
+        subtitle: 'Macroestructura, secciones, estribillos flotantes y recursos de equilibrio o tensión',
+        notice: null,
+        items: [
+          {
+            id: 'f-longitud',
+            badge: 'Base',
+            title: 'Longitud en compases',
+            summary: 'Conteo total de compases y distribución estructural de la obra.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                <strong>Conteo total de compases</strong> y distribución estructural de cada una de las secciones o períodos que componen la pieza (especificando anacrusas, repeticiones escritas o casillas si afectan a la duración real).
+              </p>
+            `
+          },
+          {
+            id: 'f-a',
+            badge: 'a',
+            title: 'Identificación de las partes',
+            summary: 'Sección única A, introducción, estrofa/copla, estribillo, puente, coda/remate...',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Delimitación clara de todas las secciones funcionales que aparecen en la partitura o audición: <strong>sección única A</strong>, <strong>introducción</strong>, <strong>estrofa/copla</strong>, <strong>estribillo</strong>, <strong>puente</strong>, <strong>coda/remate</strong>, etc.
+              </p>
+            `
+          },
+          {
+            id: 'f-b',
+            badge: 'b',
+            title: 'Repeticiones',
+            summary: 'Literales, variadas, estróficas, con cambio de letra...',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Análisis del tipo de reiteración estructural empleada: repeticiones <strong>literales</strong>, <strong>variadas</strong> (ornamentales, rítmicas o armónicas), <strong>estróficas</strong>, <strong>con cambio de letra</strong>, etc.
+              </p>
+            `
+          },
+          {
+            id: 'f-c',
+            badge: 'c',
+            title: 'Identificación de forma definida (género estrófico)',
+            summary: 'Tipología de estructuras formales en la música tradicional y el folclore andaluz.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <p class="bg-parchment/70 border-l-4 border-burgundy-700 px-4 py-3 rounded-r-xl text-ink-800">
+                  En la música popular tradicional y el folclore andaluz, la macroestructura suele ser de carácter <strong>estrófico</strong>, donde la métrica de la poesía popular española (cuartetas, seguidillas, soleares) determina cómo interactúan las letras, la guitarra y el baile.
+                </p>
+
+                <!-- 1. Forma Unitaria -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-2.5">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">
+                    1. Forma Unitaria o Estrófica Pura <span class="font-mono text-xs bg-burgundy-100 text-burgundy-800 px-2 py-0.5 rounded-md ml-1">A - A - A - A...</span>
+                  </h4>
+                  <ul class="space-y-1.5 list-disc pl-5">
+                    <li><strong>Definición y estructura:</strong> Forma unitaria o monotemática basada en una sola sección melódica que se repite de manera continua (idéntica o variada) para cada estrofa del texto, sin estribillo ni secciones contrastantes independientes (aunque internamente esa unidad <code>A</code> puede articularse en semifrases o subsecciones: binaria <code>ab</code>, ternaria <code>aba</code>, rondó <code>abacada</code>...).</li>
+                    <li><strong>Melodía y ámbito:</strong> Ámbito generalmente reducido (pentacordal o hexacordal), uso frecuente de giros modales (modo de Mi / cadencia frigia andaluza, dórico o eolio) y ornamentación expresiva variable en cada estrofa (melismas, ayes, <em>glissandi</em> y apoyaturas vocales).</li>
+                    <li><strong>Ritmo y métrica:</strong> Predominio de la isometría estrófica adaptada al texto poético (copla octosílaba, seguidilla, romance); compases binarios, ternarios o de amalgama (3/4 con hemiolias o 12/8 tipo amalgama flamenca/verdiales) y ritmo motor o pulsación subyacente muy marcada (percusión, guitarra o palmas).</li>
+                    <li><strong>Armonía y textura:</strong> Textura predominantemente homofónica o de melodía acompañada (solista o coro al unísono/terceras paralelas sobre soporte armónico-rítmico); armonía funcional simplificada o basada en encadenamientos modales estáticos o cíclicos (descenso frigio <strong>La → Sol → Fa → Mi</strong>, cadencias andaluzas), sin desarrollos armónicos complejos.</li>
+                    <li><strong>En el folclore y ejemplos:</strong> Cantes primitivos <em>a palo seco</em> (sin guitarra), donde se mantiene la base melódica variando la letra verso a verso. <strong>Ej.:</strong> tonás y martinetes, romances andaluces tradicionales, saetas de Semana Santa, cantes de laboreo o trovo.</li>
+                  </ul>
+                </div>
+
+                <!-- 2. Forma Binaria -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-1.5">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">
+                    2. Forma Binaria <span class="font-mono text-xs bg-burgundy-100 text-burgundy-800 px-2 py-0.5 rounded-md ml-1">A - B</span>
+                  </h4>
+                  <p>Alternancia rígida y marcada entre dos secciones diferenciadas (habitualmente introducción o falseta instrumental y sección cantada).</p>
+                  <p><strong>Ejemplos:</strong> Fandangos de Huelva, verdiales de Málaga y variantes regionales del fandango.</p>
+                </div>
+
+                <!-- 3. Copla y Estribillo -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-2">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">
+                    3. Copla y Estribillo / Forma Estrófica con Estribillo <span class="font-mono text-xs bg-burgundy-100 text-burgundy-800 px-2 py-0.5 rounded-md ml-1">A - B - A - B...</span>
+                  </h4>
+                  <ul class="space-y-1.5 list-disc pl-5">
+                    <li><strong>Estructura simple:</strong> Alternancia y contraste entre una sección solista variable (estrofa, copla o mudanza) y una parte fija coral o instrumental de cierre (estribillo): <code>A (Copla) - B (Estribillo) - A - B...</code> (o precedida de introducción: <code>Intro - A - B - A - B...</code>).</li>
+                    <li><strong>Variante desarrollada (Estrofa-estribillo con transición o "estrambote"):</strong> La estrofa principal se divide internamente (mudanza y vuelta) y añade un estribillo o cierre/remate de mayor intensidad rítmica o coreográfica (<code>Intro → [Copla (Mudanza + Vuelta)] → Estribillo → Cierre/Remate</code>).</li>
+                    <li><strong>Ejemplos:</strong> Sevillanas (4 partes fijas), tangos y alegrías (letras + coletillas con cierre de desplante o cruce), verdiales de Málaga, seguidillas corraleras, cantes de romería, fandangos con estribillo, jotas populares y villancicos tradicionales.</li>
+                  </ul>
+                </div>
+
+                <!-- 4. Canción Andaluza -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-1.5">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">
+                    4. Canción Andaluza (Hibridación compleja)
+                  </h4>
+                  <p>Fusión folclórica de mediados del s. XX con tintes dramáticos y teatrales, alternando tonos menores y mayores en estructuras verso-estribillo extendidas.</p>
+                  <p><strong>Ejemplos:</strong> Copla andaluza clásica (Rocío Jurado, Carlos Cano).</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'f-estribillo-volante',
+            badge: 'Clave',
+            title: 'Estribillo volante (o flotante)',
+            summary: 'Fórmula melódico-textual del imaginario colectivo adaptable a distintos palos y cantes.',
+            html: `
+              <div class="space-y-3 text-sm text-ink-700 leading-relaxed">
+                <p>
+                  Copla, verso o fórmula melódico-textual breve que no pertenece en exclusiva a una canción determinada, sino que <strong>«flota» en el imaginario colectivo</strong> y puede engarzarse en diferentes cantes, palos y estilos:
+                </p>
+                <ul class="space-y-2 list-disc pl-5">
+                  <li><strong>Independencia temática y lírica:</strong> Puede no guardar relación lógica estricta con las estrofas previas; su función es emocional, rítmica, expresiva o estructural.</li>
+                  <li><strong>Función de remate o cierre:</strong> Se usa como muletilla de remate, estribillo de aceleración (como en bulerías o tangos) o transición entre coplas.</li>
+                  <li><strong>Adaptabilidad métrica y melódica:</strong> Modifica levemente sus acentos o sílabas para adaptarse al compás del palo ejecutado (tanto a un compás de amalgama de 12 tiempos como a uno binario o ternario).</li>
+                  <li><strong>Ejemplos textuales:</strong> <em>«Ay mare, ay mare, ay mi mare...»</em>, <em>«Verde que te quiero verde...»</em>, <em>«Que la luna va saliendo...»</em>, <em>«Triana, Triana, qué bonita está Triana...»</em>.</li>
+                  <li><strong>Fórmulas fonéticas flotantes:</strong> Coletillas onomatopéyicas (<em>lalala, tirititrán, lerelere</em>) que actúan igual que los estribillos flotantes para fijar el tono y el compás (como el <em>tirititrán</em> en las alegrías de Cádiz).</li>
+                </ul>
+              </div>
+            `
+          },
+          {
+            id: 'f-checklist',
+            badge: 'Guía',
+            title: 'Checklist rápido de análisis formal',
+            summary: 'Tres comprobaciones esenciales: función, estructura/soporte y adaptación texto-música.',
+            html: `
+              <ul class="space-y-2.5 text-sm text-ink-700 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-burgundy-700 shrink-0"></span>
+                  <span><strong>Función:</strong> Identificar si es de trabajo, de ronda, religiosa, de baile o festiva (condiciona la métrica y la forma).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-burgundy-700 shrink-0"></span>
+                  <span><strong>Estructura y soporte:</strong> Confirmar si es unitaria/estrófica pura (<code>A</code>) o alterna con estribillo (<code>A - B</code>), si emplea tonalidad mayor/menor o cadencia frigia andaluza, y si hay modulaciones o cambios de aire (tempo).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-burgundy-700 shrink-0"></span>
+                  <span><strong>Adaptación texto-música:</strong> Observar cómo se ajusta la música a la estrofa literaria y si existen alargamientos de frase (ayes de enlace).</span>
+                </li>
+              </ul>
+            `
+          },
+          {
+            id: 'f-d',
+            badge: 'd',
+            title: 'Frases y semifrases. Esquema',
+            summary: 'Identificación de frases, semifrases y representación esquemática.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificación de <strong>frases</strong>, <strong>semifrases</strong> (antecedente/consecuente, pregunta/respuesta) y su <strong>representación esquemática</strong> clara mediante letras, arcos o numeración de compases.
+              </p>
+            `
+          },
+          {
+            id: 'f-e',
+            badge: 'e',
+            title: 'Recursos para generar tensión, equilibrio, sorpresa...',
+            summary: 'Simetría, asimetría, paralelismo, variación, fragmentación, gradación, retorno...',
+            html: `
+              <ul class="space-y-2 text-sm text-ink-700 leading-relaxed list-disc pl-5">
+                <li><strong>Simetría:</strong> 8 compases (4+4), frase antecedente / consecuente. Formas: <code>A B C B A</code>.</li>
+                <li><strong>Asimetría:</strong> Genera sorpresa, tensión, fluidez; alargar mediante extensión / duración rara en compases (como 3 o 7) / ritmos irregulares (5/8, 7/8).</li>
+                <li><strong>Paralelismo:</strong> Repetición con ligeras modificaciones (como cambiar el final o repetir a otra altura).</li>
+                <li><strong>Otros recursos:</strong> Variación / continuidad / fragmentación / gradación / retorno / transición (puente).</li>
+              </ul>
+            `
+          }
+        ]
+      },
+
+      /* ===================================================================
+         2. ANÁLISIS ESTILÍSTICO
+         =================================================================== */
+      {
+        id: 'sec-2',
+        number: '2',
+        shortTitle: '2. Estilístico',
+        title: 'Análisis Estilístico',
+        subtitle: 'Agrupación, procedencia, origen geográfico, estilo y carácter',
+        notice: 'Buscar siempre el sentido metafórico en las letras, ya que es un recurso muy habitual en el flamenco.',
+        items: [
+          {
+            id: 'e-a',
+            badge: 'a',
+            title: 'Agrupación (Vocal, instrumental o mixto)',
+            summary: 'Clasificación del medio sonoro e instrumentación concreta.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Indicar si la pieza es <strong>vocal</strong>, <strong>instrumental</strong> o <strong>mixta</strong>. En los dos últimos casos, especificar siempre la <strong>instrumentación</strong> concreta (voz solista, coro, guitarra flamenca, palmas, piano, rondalla, etc.).
+              </p>
+            `
+          },
+          {
+            id: 'e-b',
+            badge: 'b',
+            title: 'Procedencia (Popular o culto)',
+            summary: 'Ámbito popular o académico, transmisión oral, contexto religioso o tradicional.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Determinar si pertenece al ámbito <strong>popular</strong> o <strong>culto</strong>. Si se sabe, indicar si es de <strong>transmisión oral</strong>, de <strong>cultos religiosos</strong>, repertorio tradicional de cancionero, etc.
+              </p>
+            `
+          },
+          {
+            id: 'e-c',
+            badge: 'c',
+            title: 'Región',
+            summary: 'Procedencia geográfica (manteniendo prudencia si no se tiene certeza absoluta).',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Región o comarca a la que pertenece (si se puede deducir o se conoce), aplicando siempre el <strong>criterio de rigor y prudencia</strong> cuando no sea seguro al 100 %.
+              </p>
+            `
+          },
+          {
+            id: 'e-d',
+            badge: 'd',
+            title: 'Estilo musical',
+            summary: 'Pop, rock, folclórica, clásica, flamenca...',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Encuadre estilístico principal: <strong>pop</strong>, <strong>rock</strong>, <strong>folclórica</strong>, <strong>clásica</strong>, <strong>flamenca</strong>, etc., señalando el palo o género concreto si es identificable.
+              </p>
+            `
+          },
+          {
+            id: 'e-e',
+            badge: 'e',
+            title: 'Contraste de carácter',
+            summary: 'Cambios expresivos o de carácter a lo largo de la pieza.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Observación de la unidad o de los <strong>cambios expresivos y de carácter</strong> a lo largo de la pieza (por ejemplo, transición de un inicio melancólico o solemne a un cierre festivo o enérgico).
+              </p>
+            `
+          }
+        ]
+      },
+
+      /* ===================================================================
+         3. ANÁLISIS DINÁMICO
+         =================================================================== */
+      {
+        id: 'sec-3',
+        number: '3',
+        shortTitle: '3. Dinámico',
+        title: 'Análisis Dinámico',
+        subtitle: 'Intensidad global, matices, reguladores y contrastes dinámicos',
+        notice: 'Si no hay indicación expresa, mencionar este hecho y proponer un ejemplo estilísticamente acorde a la obra.',
+        items: [
+          {
+            id: 'd-a',
+            badge: 'a',
+            title: 'Dinámica global de la obra',
+            summary: 'Indicación general y convención tipográfica de términos italianos.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Indicación general de la intensidad predominante en la obra. Recordar escribir siempre las <strong>palabras italianas entre comillas</strong>: <code>"piano"</code>, <code>"crescendo"</code>, <code>"diminuendo"</code>.
+              </p>
+            `
+          },
+          {
+            id: 'd-b',
+            badge: 'b',
+            title: 'Matices de dinámicas',
+            summary: 'Detalle de los matices presentes en la partitura (pp, p, mp, mf, f, ff, sfz...).',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Detalle y localización por compases de los matices presentes en la partitura (<code>pp</code>, <code>p</code>, <code>mp</code>, <code>mf</code>, <code>f</code>, <code>ff</code>, <code>sfz</code>, etc.).
+              </p>
+            `
+          },
+          {
+            id: 'd-c',
+            badge: 'c',
+            title: 'Reguladores',
+            summary: 'Aumento o disminución progresiva de intensidad.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Uso de <strong>reguladores</strong> gráficos (horquillas) o textuales de aumento (<code>"crescendo"</code>) o disminución (<code>"diminuendo"</code> / <code>"decrescendo"</code>) progresiva de la intensidad.
+              </p>
+            `
+          },
+          {
+            id: 'd-d',
+            badge: 'd',
+            title: 'Contraste de dinámica',
+            summary: 'Cambios bruscos o progresivos entre secciones o frases.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Análisis de los <strong>cambios bruscos</strong> (dinámica en terrazas, <em>subito piano</em>) o <strong>progresivos</strong> entre secciones, estrofas, estribillos o frases musicales.
+              </p>
+            `
+          }
+        ]
+      },
+
+      /* ===================================================================
+         4. ANÁLISIS TEXTUAL
+         =================================================================== */
+      {
+        id: 'sec-4',
+        number: '4',
+        shortTitle: '4. Textual',
+        title: 'Análisis Textual',
+        subtitle: 'Temática, métrica poética, el romance, recursos literarios, rima y particularidades',
+        notice: 'Buscar siempre el sentido metafórico en las letras, ya que es un recurso muy habitual en el flamenco.',
+        items: [
+          {
+            id: 't-a',
+            badge: 'a',
+            title: 'Temática',
+            summary: 'Amor, infantil, religiosa, arrieros, trabajo, soledad...',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificación del eje temático principal y subtemas: <strong>amor</strong>, <strong>infantil</strong>, <strong>religiosa</strong>, <strong>arrieros</strong>, <strong>trabajo</strong>, <strong>soledad</strong>, desengaño, crítica social, etc., atendiendo siempre a posibles lecturas metafóricas.
+              </p>
+            `
+          },
+          {
+            id: 't-b',
+            badge: 'b',
+            title: 'Métrica, Estrofas y Formas Poéticas Tradicionales',
+            summary: 'Cancionero de Hidalgo Montoya: Tercetilla, Copla, Cuarteta y diferencias con Redondilla, Serventesio y Cuarteto.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <p class="text-xs font-medium text-stone-500 uppercase tracking-wide">
+                  Variedades estróficas más comunes (Cancionero de Hidalgo Montoya)
+                </p>
+
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4">
+                  <h4 class="font-serif font-bold text-burgundy-800 text-base mb-1">Tercetilla</h4>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li>Estrofa de <strong>tres versos de arte menor</strong> (8 sílabas o menos) con <strong>rima consonante</strong>.</li>
+                    <li>Su estructura métrica es idéntica a la del terceto, diferenciándose exclusivamente por la menor longitud de sus versos.</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4">
+                  <h4 class="font-serif font-bold text-burgundy-800 text-base mb-1">Copla</h4>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li>Composición poética breve de la tradición popular utilizada habitualmente como letra de canciones.</li>
+                    <li><strong>Estructura:</strong> 3 o 4 versos de arte menor (comúnmente octosílabos).</li>
+                    <li><strong>Rima:</strong> Asonante o consonante, generalmente en los versos pares (el 2.º y el 4.º riman entre sí; el 1.º y el 3.º quedan libres).</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-2.5">
+                  <h4 class="font-serif font-bold text-burgundy-800 text-base">Cuarteta</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Estrofa de la métrica castellana compuesta por <strong>cuatro versos de arte menor</strong> (típicamente octosílabos) con rima consonante (en ocasiones asonante en poesía moderna) y esquema cruzado o alterno (<code>abab</code>).</li>
+                    <li><strong>Relación con la copla y el folclore:</strong> En el lenguaje popular se usa como sinónimo de copla. En la música tradicional (jotas, flamenco, música andina) se clasifica formalmente como <strong>cuarteta asonantada</strong> o <strong>cuarteta de romance</strong> (<code>- a - a</code>, riman solo los pares en asonante).</li>
+                  </ul>
+                  <div class="mt-2 pt-2.5 border-t border-stone-200/80">
+                    <p class="font-semibold text-ink-900 mb-1.5">Diferencias con otras estrofas de 4 versos:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                      <li><strong>Redondilla:</strong> Misma métrica (octosílabos, arte menor) y rima consonante, pero con rima abrazada (<code>abba</code>).</li>
+                      <li><strong>Serventesio:</strong> Misma rima cruzada (<code>abab</code>), pero versos de arte mayor (11 sílabas o más).</li>
+                      <li><strong>Cuarteto:</strong> Versos de arte mayor con rima abrazada (<code>abba</code>).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 't-romance',
+            badge: 'Forma',
+            title: 'El Romance (Definición, Tradición Andaluza, Flamenco y Guion de Análisis)',
+            summary: 'Identidad poética, transmisión oral andaluza, papel en el flamenco y esquema completo de comentario literario.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <!-- 1 -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-1.5">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">1. Definición métrica e identidad poética</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Composición poética narrativa de origen oral que se canta o recita para contar una historia (épica, lírica, histórica o novelesca).</li>
+                    <li><strong>Métrica:</strong> Versos octosílabos (8 sílabas) con rima asonante en los pares y libres en los impares.</li>
+                    <li><strong>Estructura:</strong> Continua (sin número fijo de estrofas) o adaptada en cuartetas de romance (4 versos).</li>
+                    <li><strong>Carácter narrativo y fragmentario:</strong> Suele comenzar <em>in media res</em> (en mitad de la acción) o tener un final abierto/dramático para cautivar al oyente.</li>
+                    <li><strong>Tipología narrativa:</strong>
+                      <ul class="list-circle pl-5 mt-1 space-y-1">
+                        <li><strong>Romance-cuento:</strong> Desarrolla una acción completa (inicio, nudo y desenlace).</li>
+                        <li><strong>Romance-escena:</strong> Se centra en un momento concreto sin detallar antecedentes ni desenlace.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 2 -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-1.5">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">2. El romance en la música tradicional andaluza</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Cantos de trabajo y vida cotidiana:</strong> Labores agrícolas (siega, recogida de aceituna), tareas domésticas, rondas y juegos infantiles (canciones de corro).</li>
+                    <li><strong>Transmisión oral:</strong> Con variaciones locales y adaptaciones lingüísticas según la comarca (Baja Andalucía, Sierra Morena, Axarquía, etc.).</li>
+                    <li><strong>Temática:</strong> Romances viejos del Romancero Español (fronterizos, moriscos, caballerescos) y romances de ciegos y sucesos (crímenes, amores trágicos, bandoleros y leyendas locales).</li>
+                  </ul>
+                </div>
+
+                <!-- 3 -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-1.5">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">3. Papel fundamental en el flamenco</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Origen de estilos:</strong> En la Baja Andalucía (Cádiz, Jerez, Triana y Los Puertos), adaptados a estilos primitivos sin guitarra (<strong>tonás</strong>) y posteriormente a ritmos de compás (<strong>corrida</strong> o <strong>corrido gitano</strong>, <strong>alboreás</strong> y <strong>bulería por romance</strong>).</li>
+                    <li><strong>Uso del lenguaje:</strong> Los cantaores seleccionaron estrofas independientes para adaptarlas al ritmo y expresividad del cante.</li>
+                  </ul>
+                </div>
+
+                <!-- 4 -->
+                <div class="rounded-2xl border border-burgundy-200/80 bg-burgundy-50/40 p-4 space-y-2.5">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">4. Guion para el análisis literario del romance</h4>
+                  <div>
+                    <p class="font-semibold text-ink-900">Estructura interna (evolución dramática):</p>
+                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                      <li><strong>Exordio / Planteamiento:</strong> Presentación del personaje, conflicto o situación inicial.</li>
+                      <li><strong>Nudo / Clímax:</strong> Punto de máxima tensión, desarrollo del diálogo o confrontación.</li>
+                      <li><strong>Epílogo / Desenlace:</strong> Resolución de la historia o desenlace fatal/abierto.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-ink-900">Análisis lingüístico:</p>
+                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                      <li><strong>Estilo y sintaxis:</strong> Predominio de oraciones breves, yuxtaposición y escasez de enlaces complejos; diálogo directo sin verbos <em>dicendi</em> introductorios; alternancia de tiempos verbales para dar dinamismo oral.</li>
+                      <li><strong>Nivel sintáctico:</strong> Paralelismos, anáforas, reiteraciones y enumeraciones que intensifican el ritmo.</li>
+                      <li><strong>Nivel fónico:</strong> Aliteraciones (consonantes duras para transmitir fatalidad) y ritmo acentual.</li>
+                      <li><strong>Nivel semántico:</strong> Antítesis (Amor vs. Muerte, Vida vs. Agonía) y personificaciones (la Muerte como personaje).</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-ink-900">Conclusión y valoración crítica:</p>
+                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                      <li>Impresión personal razonada sobre la eficacia dramática y poética.</li>
+                      <li>Justificación de cómo la forma (métrica, recursos) está al servicio del fondo (el tema).</li>
+                      <li>Valor educativo, moral y musical de la pieza, así como posibles cambios en la letra para adaptarla a un contexto educativo.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 't-metrica-tabla',
+            badge: 'Tabla',
+            title: 'Métrica poética en el folclore andaluz (Tabla y notas)',
+            summary: 'Fandango, Soleá, Seguidilla y Copla + notas sobre estrofas y canción lírica popular.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                  <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+                    <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                      <tr>
+                        <th class="px-4 py-3 font-semibold">Métrica / Palo</th>
+                        <th class="px-4 py-3 font-semibold">Estructura lírica</th>
+                        <th class="px-4 py-3 font-semibold">Aplicación en el cante</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-200 bg-white">
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-3 font-semibold text-burgundy-800 whitespace-nowrap">El Fandango</td>
+                        <td class="px-4 py-3">Estrofa de 4 o 5 versos de arte menor (8 sílabas, rima asonante o consonante).</td>
+                        <td class="px-4 py-3">Al cantarse se repite un verso de manera estratégica para extender la melodía a 6 secciones.</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-3 font-semibold text-burgundy-800 whitespace-nowrap">La Soleá</td>
+                        <td class="px-4 py-3">Estrofa de 3 versos octosílabos con rima asonante (<code>8a 8- 8a</code>).</td>
+                        <td class="px-4 py-3">Es el pilar del cante jondo. Estructura melódica sobria que reposa en el tercer verso. Temática: soledad / desengaño.</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-3 font-semibold text-burgundy-800 whitespace-nowrap">La Seguidilla</td>
+                        <td class="px-4 py-3">Combina versos de 7 y 5 sílabas de forma alterna. 4 versos: 2 impares heptasílabos libres y 2 pares pentasílabos asonantes (pie quebrado). Temática: ingenio, piropo, humor.</td>
+                        <td class="px-4 py-3">Base indispensable de las sevillanas. Determina el compás dinámico del baile.</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-3 font-semibold text-burgundy-800 whitespace-nowrap">Copla</td>
+                        <td class="px-4 py-3">4 versos, 8 sílabas, rima en los pares.</td>
+                        <td class="px-4 py-3">Para ser cantada con acompañamiento instrumental.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="rounded-2xl bg-parchment/70 border border-stone-200 p-4 space-y-1.5">
+                  <p class="font-semibold text-ink-900">Notas complementarias:</p>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Estrofas y repetición:</strong> 4 versos (cuarteta), 3 versos (tercetilla). Cuando son 5 versos, se canta como 6 al repetir uno de los versos (normalmente el segundo en la interpretación).</li>
+                    <li><strong>Canción lírica popular:</strong> Lírica (contenido emocional y subjetivo), autoría desconocida, transmisión oral por generaciones.</li>
+                  </ul>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 't-rec-1',
+            badge: 'Rec. 1',
+            title: 'Recursos literarios y Figuras retóricas — 1. Repetición, ritmo y muletillas líricas',
+            summary: 'Paralelismo, Anáfora, Estribillo, Estribillo-muletilla (interjecciones y vocativos), Aliteración y Políptoton.',
+            html: `
+              <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+                  <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-3 font-semibold">Recurso</th>
+                      <th class="px-4 py-3 font-semibold">Explicación teórica</th>
+                      <th class="px-4 py-3 font-semibold">Ejemplo ilustrativo</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 bg-white">
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Paralelismo</td>
+                      <td class="px-4 py-3">Repetición de una misma estructura sintáctica en varios versos consecutivos para crear ritmo interno e insistencia.</td>
+                      <td class="px-4 py-3 italic">"El que se mantiene de esperanzas, el que se mantiene de ilusiones..."</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Anáfora</td>
+                      <td class="px-4 py-3">Repetición de una o varias palabras al inicio de versos o frases para enfatizar obsesivamente una idea.</td>
+                      <td class="px-4 py-3 italic">"Por tu culpa pasé fatigas, por tu culpa me vi perdido, por tu culpa no tengo amigos."</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Estribillo</td>
+                      <td class="px-4 py-3">Grupo de versos repetidos periódicamente para fijar el tema principal y el eje melódico.</td>
+                      <td class="px-4 py-3 italic">"Verde que te quiero verde..." <span class="not-italic text-xs text-stone-500">(Popularizado en tangos flamencos)</span></td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Estribillo-muletilla (interjecciones líricas y vocativos)</td>
+                      <td class="px-4 py-3">Interjecciones, sílabas de modulación o invocaciones breves que actúan igual que los estribillos flotantes para fijar el tono y el compás.</td>
+                      <td class="px-4 py-3 space-y-1.5">
+                        <p><strong class="text-ink-900">Interjecciones y repeticiones:</strong> <em>«¡Ay!»</em>, <em>«¡Válgame Dios!»</em>, <em>«¡Madre miíta!»</em>, <em>«¿Dónde vas, bella judía, tan compuesta y a deshora? ¡Ay! Voy en busca de Rebollo...»</em>, <em>«¡Válgame Dios de los cielos! Que hasta la piedra más dura...»</em>, <em>«Tirititrán, tran, tran…»</em>, <em>«Lerele, lerele…»</em>.</p>
+                        <p><strong class="text-ink-900">Vocativos:</strong> <em>«Hazme con los ojos señas, compañero de mi alma…»</em>, <em>«¿Por qué me tratas así, primita de mi alma…»</em>.</p>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Aliteración</td>
+                      <td class="px-4 py-3">Repetición deliberada de un mismo sonido (fonema) o grupo de sonidos en palabras cercanas.</td>
+                      <td class="px-4 py-3 italic">«En el silencio solo se escuchaba un susurro de abejas que sonaba»; «Tres tristes tigres tragaban trigo en un trigal».</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Políptoton y Derivación</td>
+                      <td class="px-4 py-3">Repetición de una misma palabra en diferentes formas gramaticales (tiempos verbales, derivados, género o número).</td>
+                      <td class="px-4 py-3 italic">«Llorando por verte, y el verte me hace llorar».</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: 't-rec-2',
+            badge: 'Rec. 2',
+            title: 'Recursos literarios y Figuras retóricas — 2. Tropos y figuras de significado',
+            summary: 'Metáfora, Alegoría, Hipérbole, Personificación y Símil o Comparación.',
+            html: `
+              <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+                  <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-3 font-semibold">Recurso</th>
+                      <th class="px-4 py-3 font-semibold">Explicación teórica</th>
+                      <th class="px-4 py-3 font-semibold">Ejemplo ilustrativo</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 bg-white">
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Metáfora</td>
+                      <td class="px-4 py-3">Identificación directa entre un término real y otro imaginario mediante símbolos (fuego, puñales, luna).</td>
+                      <td class="px-4 py-3 italic">"Tus ojos son dos puñales que se me clavan en el pecho."</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Alegoría</td>
+                      <td class="px-4 py-3">Metáfora continuada que se desarrolla a lo largo de toda la obra o poema (a diferencia de la metáfora, que es puntual).</td>
+                      <td class="px-4 py-3">Desarrollo sostenido de una imagen simbólica en toda la copla o romance.</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Hipérbole</td>
+                      <td class="px-4 py-3">Exageración expresiva o desmesurada de la realidad o los sentimientos para magnificar el dolor o la pena.</td>
+                      <td class="px-4 py-3 italic">"Las piedras de la calle lloran de verme pasar."</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Personificación</td>
+                      <td class="px-4 py-3">Atribución de cualidades, sentimientos, acciones o características humanas a seres inanimados, animales o conceptos abstractos.</td>
+                      <td class="px-4 py-3 italic">"Llora la guitarra un llanto de abandono." / «La luna le está diciendo / al verde de los olivos…».</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Símil o Comparación</td>
+                      <td class="px-4 py-3">Relación explícita entre dos ideas mediante nexos comparativos (<em>como</em>, <em>parece</em>).</td>
+                      <td class="px-4 py-3 italic">"Tu querer es como el viento, que cambia a cada momento."</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: 't-rec-3',
+            badge: 'Rec. 3',
+            title: 'Recursos literarios y Figuras retóricas — 3. Figuras patéticas, sintácticas y de contraste',
+            summary: 'Apóstrofe, Antítesis, Oxímoron, Paradoja, Conmutación/Retruécano e Hipérbaton.',
+            html: `
+              <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+                  <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-3 font-semibold">Recurso</th>
+                      <th class="px-4 py-3 font-semibold">Explicación teórica</th>
+                      <th class="px-4 py-3 font-semibold">Ejemplo ilustrativo</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 bg-white">
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Apóstrofe o Invocación</td>
+                      <td class="px-4 py-3">Llamamiento directo y apasionado a una persona, divinidad o ente abstracto para expresar desgarro.</td>
+                      <td class="px-4 py-3 italic">"¡Ay, mare mía de mi alma! Quítame este dolor."</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Antítesis o Contraste</td>
+                      <td class="px-4 py-3">Contraposición de dos palabras, frases o ideas de significados opuestos en un mismo contexto para resaltar una diferencia.</td>
+                      <td class="px-4 py-3 italic">"Tengo el fuego en el corazón y el hielo en las venas." / «Es tan corto el amor, y es tan largo el olvido» / «Vísteme despacio, que tengo prisa».</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Oxímoron</td>
+                      <td class="px-4 py-3">Unión en una misma estructura de palabras con significado contradictorio que se complementan.</td>
+                      <td class="px-4 py-3 italic">«Fuego en las entrañas y hielo en el pecho».</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Paradoja</td>
+                      <td class="px-4 py-3">Presentación de una idea o pensamiento que parece absurdo o lógicamente imposible en su conjunto.</td>
+                      <td class="px-4 py-3 italic">«Vivo sin vivir en mí».</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Conmutación o Retruécano</td>
+                      <td class="px-4 py-3">Repetición de las mismas palabras o frases cambiando su orden para crear un contraste o un nuevo significado.</td>
+                      <td class="px-4 py-3 italic">«Hay que vivir para trabajar, no trabajar para vivir» / «En este país no se lee porque no se escribe, o no se escribe porque no se lee».</td>
+                    </tr>
+                    <tr class="hover:bg-ivory/70">
+                      <td class="px-4 py-3 font-semibold text-burgundy-800">Hipérbaton</td>
+                      <td class="px-4 py-3">Alteración del orden lógico gramatical de la oración.</td>
+                      <td class="px-4 py-3 italic">«Por menos precio se vende» <span class="not-italic text-xs text-stone-500">(en lugar de «se vende por menos precio»)</span>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: 't-c',
+            badge: 'c',
+            title: 'Tipo de rima',
+            summary: 'Asonante o consonante.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Determinar si la rima es <strong>asonante</strong> (coinciden solo las vocales a partir de la última vocal tónica, muy frecuente en romances y coplas populares) o <strong>consonante</strong> (coinciden vocales y consonantes).
+              </p>
+            `
+          },
+          {
+            id: 't-d',
+            badge: 'd',
+            title: 'Particularidades lingüísticas',
+            summary: 'Palabras poco comunes, arcaísmos, localismos o andalucismos.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Señalar <strong>palabras poco comunes</strong>, <strong>arcaísmos</strong>, <strong>localismos</strong>, <strong>andalucismos</strong> o rasgos fonéticos y morfológicos característicos de la tradición oral (ej. <em>mare</em>, <em>miíta</em>, diminutivos afectivos).
+              </p>
+            `
+          }
+        ]
+      },
+
+      /* ===================================================================
+         5. ANÁLISIS MELÓDICO-TEMÁTICO
+         =================================================================== */
+      {
+        id: 'sec-5',
+        number: '5',
+        shortTitle: '5. Melódico',
+        title: 'Análisis Melódico-Temático',
+        subtitle: 'Ámbito, intervalos, tratamiento vocal, articulación y relación texto-música',
+        notice: null,
+        items: [
+          {
+            id: 'm-a',
+            badge: 'a',
+            title: 'Ámbito melódico (Índice Franco-Belga)',
+            summary: 'Do central = Do3 · Clasificación: Estrecho (< 5ª), Medio (5ª a 8ª) o Amplio (+ 8ª).',
+            html: `
+              <div class="space-y-3 text-sm text-ink-700 leading-relaxed">
+                <div class="rounded-xl bg-burgundy-50 border border-burgundy-200 px-4 py-3 text-burgundy-900">
+                  <strong>Índice Franco-Belga:</strong> El Do central del piano corresponde al <strong>Do3</strong>.
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="rounded-xl bg-ivory border border-stone-200 p-3 text-center">
+                    <span class="block font-bold text-ink-900">Estrecho</span>
+                    <span class="text-xs text-stone-600">Menor de 5ª (&lt; 5ª)</span>
+                  </div>
+                  <div class="rounded-xl bg-ivory border border-stone-200 p-3 text-center">
+                    <span class="block font-bold text-ink-900">Medio</span>
+                    <span class="text-xs text-stone-600">De 5ª a 8ª</span>
+                  </div>
+                  <div class="rounded-xl bg-ivory border border-stone-200 p-3 text-center">
+                    <span class="block font-bold text-ink-900">Amplio</span>
+                    <span class="text-xs text-stone-600">Mayor de 8ª (+ 8ª)</span>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'm-b',
+            badge: 'b',
+            title: 'Intervalo más amplio',
+            summary: 'Identificación del salto melódico de mayor amplitud.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificación exacta (especie, dirección ascendente/descendente y compás donde aparece) del <strong>salto melódico de mayor amplitud</strong> en la melodía.
+              </p>
+            `
+          },
+          {
+            id: 'm-c',
+            badge: 'c',
+            title: 'Reiteraciones en intervalos en orden',
+            summary: 'Patrones o secuencias interválicas que se repiten.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Localización de <strong>patrones</strong>, células motívicas o <strong>secuencias interválicas</strong> que se repiten ordenadamente a lo largo de la obra.
+              </p>
+            `
+          },
+          {
+            id: 'm-d',
+            badge: 'd',
+            title: 'Frases melódicas',
+            summary: 'Análisis de las frases y comprobación de si respetan las frases del texto.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Análisis del diseño y contorno de las frases melódicas y comprobación expresa de <strong>si respetan las frases y puntuaciones del texto</strong> literario.
+              </p>
+            `
+          },
+          {
+            id: 'm-e',
+            badge: 'e',
+            title: 'Canto silábico o melismático y Recursos Expresivos del Cante',
+            summary: 'Ratio de notas por sílaba (silábico, neumático, melismático) y Requiebro.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <p class="font-medium text-ink-900">Indicar siempre en qué compás se produce cada tratamiento vocal:</p>
+
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-2">
+                  <h4 class="font-serif font-bold text-burgundy-800 text-base">Ratio de notas por sílaba (tratamiento vocal)</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Canto silábico (una nota por sílaba):</strong> Garantiza agilidad y comprensión del texto; es vital en pasajes narrativos.</li>
+                    <li><strong>Canto neumático o semicompuesto (2 a 4 notas por sílaba):</strong> Funciona como punto medio al alternar un número moderado de notas por sílaba.</li>
+                    <li><strong>Canto melismático (múltiples notas encadenadas sobre una sola vocal):</strong> Detiene el avance de la frase para adornar y expandir una palabra de alta carga emocional o espiritual.</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 space-y-1.5">
+                  <h4 class="font-serif font-bold text-terracotta-700 text-base">Recursos Expresivos y Estructurales del Cante</h4>
+                  <p>
+                    <strong>Requiebro:</strong> Quiebro o giro suave y adornado de la voz. Consiste en adornar una nota con gracia, dulzura y sentimiento al cantar.
+                  </p>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'm-f',
+            badge: 'f',
+            title: 'Géneros de articulación vocal',
+            summary: 'Legato, staccato, tenuto, portamento, portato + criterio ante ausencia de indicación.',
+            html: `
+              <div class="space-y-2.5 text-sm text-ink-700 leading-relaxed">
+                <p>
+                  Identificar los géneros de articulación vocal presentes: <strong>legato</strong> / <strong>staccato</strong> / <strong>tenuto</strong> / <strong>portamento</strong> / <strong>portato</strong>.
+                </p>
+                <p class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-amber-900">
+                  <strong>Nota:</strong> Si no hay indicación expresa, mencionar este hecho y proponer un ejemplo estilísticamente acorde a la obra.
+                </p>
+              </div>
+            `
+          },
+          {
+            id: 'm-g',
+            badge: 'g',
+            title: 'Madrigalismos',
+            summary: 'Casos en los que la música acompaña e ilustra directamente lo que expresa el texto.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificación de los pasajes en los que <strong>la música acompaña e ilustra directamente lo que expresa el texto</strong> (pintura sonora de palabras o conceptos concretos).
+              </p>
+            `
+          },
+          {
+            id: 'm-h',
+            badge: 'h',
+            title: 'Movimiento melódico',
+            summary: 'Predominio de movimiento por salto o por grado conjunto.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Determinar si la línea melódica avanza predominantemente por <strong>grado conjunto</strong> (diatónico/cromático) o por <strong>salto</strong> (arpegios, saltos expresivos), indicando su efecto expresivo.
+              </p>
+            `
+          },
+          {
+            id: 'm-i',
+            badge: 'i',
+            title: 'Relación Texto-Música (Prosodia, Madrigalismos y Clima psicológico)',
+            summary: 'Los tres planos de interacción: prosodia/declamación, word painting y clima psicológico.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <!-- 1. Prosodia -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-2">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">1. Prosodia y Declamación (el tratamiento rítmico del lenguaje)</h4>
+                  <p>La prosodia estudia cómo la música respeta o altera el ritmo y la acentuación natural del lenguaje hablado. Al analizarla, se observan dos ejes:</p>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Acentuación y métrica:</strong> Verificar si coinciden las sílabas tónicas de las palabras con los tiempos fuertes del compás o con los picos más agudos de la melodía (<em>coincidencia natural</em>). Cuando un compositor desplaza el acento natural (<em>síncopa</em>) sobre una palabra clave, suele hacerlo para generar <strong>tensión dramática</strong>.</li>
+                    <li><strong>Tratamiento silábico, neumático y melismático:</strong> Silábico (1 sílaba = 1 nota, agilidad narrativa e inteligibilidad); neumático (2 a 4 notas por sílaba, ornamentación moderada); melismático (1 sílaba = múltiples notas, detiene el tiempo para enfatizar palabras de gran peso emocional).</li>
+                  </ul>
+                </div>
+
+                <!-- 2. Madrigalismos -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-2">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">2. Madrigalismos o <em>Word Painting</em> (la ilustración literal del significado)</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Espacialidad:</strong> La melodía imita la dirección de la palabra (ascendente en "cielo" o "luz"; descendente en "abismo" o "caer").</li>
+                    <li><strong>Movimiento:</strong> El ritmo imita la acción (figuras muy rápidas para "correr" o "huir"; figuras largas y estáticas para "dormir" o "eternidad").</li>
+                    <li><strong>Color armónico:</strong> Se usan acordes tensos, disonancias o saltos melódicos incómodos para encarnar emociones extremas ("dolor", "muerte", "llanto").</li>
+                  </ul>
+                </div>
+
+                <!-- 3. Clima psicológico -->
+                <div class="rounded-2xl border border-stone-200 bg-ivory/60 p-4 space-y-2">
+                  <h4 class="font-serif text-base font-bold text-burgundy-800">3. Clima psicológico y subversión (la relación emocional global)</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Sinergia:</strong> Todos los elementos musicales (tempo, tonalidad, textura) trabajan juntos para potenciar el mensaje del poema.</li>
+                    <li><strong>Ironía o contradicción:</strong> La música contradice deliberadamente al texto (ej. cantar sobre la muerte con una melodía de danza alegre) para generar sarcasmo, alienación o negación.</li>
+                  </ul>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* ===================================================================
+         6. ANÁLISIS ARMÓNICO
+         =================================================================== */
+      {
+        id: 'sec-6',
+        number: '6',
+        shortTitle: '6. Armónico',
+        title: 'Análisis Armónico',
+        subtitle: 'Clave, armadura, tonalidad, cifrado, Cadencia Andaluza y notas extrañas',
+        notice: null,
+        items: [
+          {
+            id: 'a-a',
+            badge: 'a',
+            title: 'Clave',
+            summary: 'Clave o claves empleadas en la partitura.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Indicar la <strong>clave o claves</strong> empleadas en la partitura (Sol en 2.ª, Fa en 4.ª, Do en 3.ª, etc.).
+              </p>
+            `
+          },
+          {
+            id: 'a-b',
+            badge: 'b',
+            title: 'Armadura',
+            summary: 'Alteraciones propias (armadura sin alteraciones: Do M / La m).',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Indicar el número y tipo de alteraciones propias en la armadura. Recordatorio: <strong>armadura sin alteraciones = Do Mayor / La menor</strong> (o modo modal asociado, como Mi frigio).
+              </p>
+            `
+          },
+          {
+            id: 'a-c',
+            badge: 'c',
+            title: 'Tonalidad y contraste de tonalidad',
+            summary: 'Tonalidad o modalidad principal y posibles modulaciones o contrastes.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificar la <strong>tonalidad o modalidad principal</strong> (mayor, menor, modo frigio andaluz, etc.) y describir si existen <strong>modulaciones</strong>, inflexiones o <strong>contrastes tonales/modales</strong> entre secciones (por ejemplo, copla en menor/frigio y estribillo en mayor).
+              </p>
+            `
+          },
+          {
+            id: 'a-d',
+            badge: 'd',
+            title: 'Posible armonización y Cifrado barroco',
+            summary: 'Propuesta armónica acorde al estilo (Nota: escribir aquí cifrado barroco).',
+            html: `
+              <div class="space-y-2 text-sm text-ink-700 leading-relaxed">
+                <p>Propuesta armónica coherente con el estilo de la obra y las notas estructurales de la melodía.</p>
+                <p class="rounded-xl bg-parchment border border-stone-200 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ink-800">
+                  Nota: escribir aquí el <strong>cifrado barroco</strong> (grados y estado de los acordes).
+                </p>
+              </div>
+            `
+          },
+          {
+            id: 'a-e',
+            badge: 'e',
+            title: 'Cadencias — Cadencia Andaluza (o Frigia)',
+            summary: 'Progresión descendente de cuatro acordes (i - VII - VI - V / iv - ♭III - ♭II - I), variante mayorizada y detección rápida.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <p>
+                  Es una <strong>progresión armónica descendente de cuatro acordes</strong> muy utilizada en el flamenco, la música española y la música modal:
+                </p>
+
+                <!-- Visualizador de los 4 acordes -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-3 px-4 rounded-2xl bg-ink-900 text-ivory">
+                  <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-center">
+                    <span class="block text-base font-bold text-amber-300">Am</span>
+                    <span class="text-[11px] text-stone-300">i / iv (Menor)</span>
+                  </div>
+                  <span class="text-amber-400 font-bold">→</span>
+                  <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-center">
+                    <span class="block text-base font-bold text-amber-300">G</span>
+                    <span class="text-[11px] text-stone-300">VII / ♭III (Mayor)</span>
+                  </div>
+                  <span class="text-amber-400 font-bold">→</span>
+                  <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-center">
+                    <span class="block text-base font-bold text-amber-300">F</span>
+                    <span class="text-[11px] text-stone-300">VI / ♭II (Mayor)</span>
+                  </div>
+                  <span class="text-amber-400 font-bold">→</span>
+                  <div class="px-3.5 py-2 rounded-xl bg-burgundy-700 border border-burgundy-500 text-center shadow">
+                    <span class="block text-base font-bold text-white">E (E7)</span>
+                    <span class="text-[11px] text-burgundy-100">V / I Frigio (Mayor)</span>
+                  </div>
+                </div>
+
+                <ul class="space-y-2.5 list-disc pl-5">
+                  <li><strong>Sucesión:</strong> Consiste en la progresión <code>i - VII - VI - V</code> (con acorde final mayor, generalmente con séptima dominante) dentro de un modo menor (o <code>iv - ♭III - ♭II - I</code> en relación con su resolución frigia): <strong>Am → G → F → E</strong> (Menor → Mayor → Mayor → Mayor).</li>
+                  <li><strong>Movimiento:</strong> Las notas y el bajo bajan paso a paso de forma consecutiva hasta acabar en el V grado (<strong>La → Sol → Fa → Mi</strong>), creando la dominante frigia característica que rompe el sistema tonal clásico.</li>
+                  <li><strong>Mayorizada (variante):</strong> <code>I - VII - VI - V</code> (<strong>A → G → F → E</strong> | Mayor → Mayor → Mayor → Mayor). Aporta un carácter más brillante, festivo o heroico (menos melancólico) y tensión cromática entre el 1.º y 2.º acorde (ej. <code>Do# → Do♮</code>). Habitual en estribillos de rumbas, sevillanas, pasodobles, pop andaluz y música culta.</li>
+                  <li><strong>Cierre abierto y detección rápida:</strong> A diferencia de la cadencia perfecta (<code>V - I</code>), no busca reposo absoluto sino que se repite en bucle (<em>ostinato</em>). Al oído, descenso en 4 pasos de sonoridad flamenca cuya tensión relanza el ciclo; en partitura/cifrado, acordes descendentes por grados conjuntos con alteración accidental en el acorde final (ej. <code>Sol#</code> en Mi mayor).</li>
+                </ul>
+              </div>
+            `
+          },
+          {
+            id: 'a-f',
+            badge: 'f',
+            title: 'Tratamiento de la disonancia (notas extrañas)',
+            summary: 'Apoyaturas, floreos, retardos, 7ª, notas de paso, anticipación y escapada.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificación de notas ajenas a la armonía: <strong>apoyaturas</strong>, <strong>floreos</strong> (bordaduras), <strong>retardos</strong>, <strong>7.ª</strong>, <strong>notas de paso</strong>, <strong>anticipación</strong> y <strong>escapada</strong> (indicando si resuelven o se abordan <em>de salto</em> o por <em>grado conjunto</em>).
+              </p>
+            `
+          }
+        ]
+      },
+
+      /* ===================================================================
+         7. ANÁLISIS RÍTMICO
+         =================================================================== */
+      {
+        id: 'sec-7',
+        number: '7',
+        shortTitle: '7. Rítmico',
+        title: 'Análisis Rítmico',
+        subtitle: 'Compases simples/compuestos, amalgama, flamenco de 12 tiempos, tempos y agógica',
+        notice: null,
+        items: [
+          {
+            id: 'r-a1',
+            badge: 'a.1',
+            title: 'Compás — Regla del denominador y código de lectura',
+            summary: 'Compases simples (subdivisión binaria) vs. compuestos (subdivisión ternaria).',
+            html: `
+              <ul class="space-y-2.5 text-sm text-ink-700 leading-relaxed list-disc pl-5">
+                <li><strong>Principio general:</strong> Los compases se dividen en <strong>simples</strong> (subdivisión binaria: cada tiempo se divide en 2 partes) y <strong>compuestos</strong> (subdivisión ternaria: cada tiempo se divide en 3 partes). El denominador indica una figura tomando la redonda como referencia (<code>4</code> = negra; <code>8</code> = corchea).</li>
+                <li><strong>Compases simples (numeradores 2, 3, 4):</strong> El numerador indica directamente el <strong>número de tiempos</strong> y el denominador representa la <strong>unidad de tiempo</strong> (negra en <code>2/4</code>, <code>3/4</code>, <code>4/4</code>; corchea en <code>3/8</code>).</li>
+                <li><strong>Compases compuestos (numeradores 6, 9, 12):</strong> El numerador indica el <strong>número total de subdivisiones</strong> (dividir entre 3 para hallar los tiempos reales: <code>6 ÷ 3 = 2</code>, <code>9 ÷ 3 = 3</code>, <code>12 ÷ 3 = 4</code>) y el denominador representa la <strong>unidad de subdivisión</strong> (sumar 3 figuras para hallar la unidad de tiempo: negra con puntillo en <code>6/8</code>, <code>9/8</code>, <code>12/8</code>).</li>
+              </ul>
+            `
+          },
+          {
+            id: 'r-a2',
+            badge: 'a.2',
+            title: 'Compás — Anatomía y estructura métrica (Tablas de simples y compuestos)',
+            summary: 'Tablas completas de 2/4, 3/4, 4/4, 3/8 y 6/8, 9/8, 12/8 + equivalencias clave.',
+            html: `
+              <div class="space-y-5 text-sm text-ink-700 leading-relaxed">
+                <!-- Tabla 1: Simples -->
+                <div>
+                  <h4 class="font-serif text-base font-bold text-burgundy-800 mb-2">Tabla 1 · Compases simples (subdivisión binaria)</h4>
+                  <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                    <table class="min-w-full divide-y divide-stone-200 text-left text-xs sm:text-sm">
+                      <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                        <tr>
+                          <th class="px-3.5 py-2.5 font-semibold">Elemento</th>
+                          <th class="px-3.5 py-2.5 font-semibold">2/4</th>
+                          <th class="px-3.5 py-2.5 font-semibold">3/4</th>
+                          <th class="px-3.5 py-2.5 font-semibold">4/4</th>
+                          <th class="px-3.5 py-2.5 font-semibold">3/8</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-stone-200 bg-white">
+                        <tr>
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Tipo y tiempos</td>
+                          <td class="px-3.5 py-2.5">Binario (2 tiempos)</td>
+                          <td class="px-3.5 py-2.5">Ternario (3 tiempos)</td>
+                          <td class="px-3.5 py-2.5">Cuaternario (4 tiempos)</td>
+                          <td class="px-3.5 py-2.5">Ternario (3 tiempos)</td>
+                        </tr>
+                        <tr class="bg-ivory/50">
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Acentuación</td>
+                          <td class="px-3.5 py-2.5">Fuerte – Débil</td>
+                          <td class="px-3.5 py-2.5">Fuerte – Débil – Débil</td>
+                          <td class="px-3.5 py-2.5">Fuerte – Débil – Semifuerte – Débil</td>
+                          <td class="px-3.5 py-2.5">Fuerte – Débil – Débil</td>
+                        </tr>
+                        <tr>
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Unidad de tiempo (UT)</td>
+                          <td class="px-3.5 py-2.5">Negra (2)</td>
+                          <td class="px-3.5 py-2.5">Negra (3)</td>
+                          <td class="px-3.5 py-2.5">Negra (4)</td>
+                          <td class="px-3.5 py-2.5">Corchea (3)</td>
+                        </tr>
+                        <tr class="bg-ivory/50">
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Unidad de subdivisión (US)</td>
+                          <td class="px-3.5 py-2.5">Corchea (2/tiempo)</td>
+                          <td class="px-3.5 py-2.5">Corchea (2/tiempo)</td>
+                          <td class="px-3.5 py-2.5">Corchea (2/tiempo)</td>
+                          <td class="px-3.5 py-2.5">Semicorchea (2/tiempo)</td>
+                        </tr>
+                        <tr>
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Unidad de compás (UC)</td>
+                          <td class="px-3.5 py-2.5">Blanca</td>
+                          <td class="px-3.5 py-2.5">Blanca con puntillo</td>
+                          <td class="px-3.5 py-2.5">Redonda</td>
+                          <td class="px-3.5 py-2.5">Negra con puntillo</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Tabla 2: Compuestos -->
+                <div>
+                  <h4 class="font-serif text-base font-bold text-burgundy-800 mb-2">Tabla 2 · Compases compuestos (subdivisión ternaria)</h4>
+                  <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                    <table class="min-w-full divide-y divide-stone-200 text-left text-xs sm:text-sm">
+                      <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                        <tr>
+                          <th class="px-3.5 py-2.5 font-semibold">Elemento</th>
+                          <th class="px-3.5 py-2.5 font-semibold">6/8</th>
+                          <th class="px-3.5 py-2.5 font-semibold">9/8</th>
+                          <th class="px-3.5 py-2.5 font-semibold">12/8</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-stone-200 bg-white">
+                        <tr>
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Tipo y tiempos</td>
+                          <td class="px-3.5 py-2.5">Binario (2 tiempos)</td>
+                          <td class="px-3.5 py-2.5">Ternario (3 tiempos)</td>
+                          <td class="px-3.5 py-2.5">Cuaternario (4 tiempos)</td>
+                        </tr>
+                        <tr class="bg-ivory/50">
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Acentuación</td>
+                          <td class="px-3.5 py-2.5">Fuerte – Débil</td>
+                          <td class="px-3.5 py-2.5">Fuerte – Débil – Débil</td>
+                          <td class="px-3.5 py-2.5">Fuerte – Débil – Semifuerte – Débil</td>
+                        </tr>
+                        <tr>
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Unidad de tiempo (UT)</td>
+                          <td class="px-3.5 py-2.5">Negra con puntillo (2)</td>
+                          <td class="px-3.5 py-2.5">Negra con puntillo (3)</td>
+                          <td class="px-3.5 py-2.5">Negra con puntillo (4)</td>
+                        </tr>
+                        <tr class="bg-ivory/50">
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Unidad de subdivisión (US)</td>
+                          <td class="px-3.5 py-2.5">Corchea (3/tiempo)</td>
+                          <td class="px-3.5 py-2.5">Corchea (3/tiempo)</td>
+                          <td class="px-3.5 py-2.5">Corchea (3/tiempo)</td>
+                        </tr>
+                        <tr>
+                          <td class="px-3.5 py-2.5 font-semibold text-ink-900">Unidad de compás (UC)</td>
+                          <td class="px-3.5 py-2.5">Blanca con puntillo (6 corcheas)</td>
+                          <td class="px-3.5 py-2.5">Sin figura única (blanca con puntillo ligada a negra con puntillo, o redonda ligada a corchea)</td>
+                          <td class="px-3.5 py-2.5">Redonda con puntillo (12 corcheas)</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Relación clave -->
+                <div class="rounded-2xl bg-burgundy-50/70 border border-burgundy-200 p-4">
+                  <p class="text-ink-800">
+                    <strong class="text-burgundy-900">Relación clave:</strong>
+                    <code>2/4 ↔ 6/8</code> (binarios), <code>3/4 ↔ 9/8</code> (ternarios), <code>4/4 ↔ 12/8</code> (cuaternarios).
+                    Además, <code>3/4</code> y <code>6/8</code> contienen exactamente <strong>6 corcheas</strong> y comparten la <strong>blanca con puntillo</strong> como unidad de compás, pero agrupan <strong>3 × 2</strong> en <code>3/4</code> frente a <strong>2 × 3</strong> en <code>6/8</code>.
+                  </p>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'r-a3',
+            badge: 'a.3',
+            title: 'Compás — Criterio de interpretación según el tempo (¿subdividir o agrupar?)',
+            summary: 'Pautas de marcación en tempos lentos, moderados y rápidos para simples y compuestos.',
+            html: `
+              <ul class="space-y-3 text-sm text-ink-700 leading-relaxed list-disc pl-5">
+                <li>
+                  <strong>Compases simples de negra (<code>2/4</code>, <code>3/4</code>, <code>4/4</code>):</strong>
+                  Tempos muy lentos (<em>Largo / Adagio</em>) se subdividen en corcheas (a 4, 6 y 8); moderados (<em>Andante / Moderato</em>) se marcan por su unidad de tiempo (a 2, 3 y 4); rápidos (<em>Allegro / Presto</em>) se agrupan (<code>3/4</code> a 1 de blanca con puntillo, <code>2/4</code> a 1 de blanca, <code>4/4</code> a 2 de blanca tipo <em>alla breve</em>).
+                </li>
+                <li>
+                  <strong>Compás simple de corchea (<code>3/8</code>):</strong>
+                  Tempos lentos (<em>Adagio / Andante</em>) se marcan a 3 pulsos de corchea; rápidos (<em>Allegro / Presto</em>) a 1 tiempo de negra con puntillo.
+                </li>
+                <li>
+                  <strong>Compases compuestos (<code>6/8</code>, <code>9/8</code>, <code>12/8</code>):</strong>
+                  Tempos lentos (<em>Largo / Adagio / Andante lento</em>) se subdividen por corcheas (a 6, 9 y 12); moderados y rápidos (<em>Allegretto / Allegro / Presto</em>) por unidad de tiempo de negra con puntillo (a 2, 3 y 4; un <code>6/8</code> extremo puede ir a 1 de blanca con puntillo).
+                </li>
+              </ul>
+            `
+          },
+          {
+            id: 'r-a4',
+            badge: 'a.4',
+            title: 'Compases de Amalgama',
+            summary: 'Unión de compases de diferente estructura o número de tiempos para crear pulsos asimétricos.',
+            html: `
+              <ul class="space-y-2.5 text-sm text-ink-700 leading-relaxed list-disc pl-5">
+                <li>Un compás de amalgama puede estar formado por <strong>compases simples</strong>, por <strong>compases compuestos</strong> o incluso por la <strong>combinación de un compás simple y uno compuesto</strong>.</li>
+                <li>La clave de la amalgama no reside en el tipo de subdivisión de sus elementos, sino en la <strong>unión o suma de compases de diferente estructura o número de tiempos</strong> para crear una nueva unidad de compás con pulsos asimétricos.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'r-a5',
+            badge: 'a.5',
+            title: 'Flamenco: Relación entre Guajira, Petenera y Bulería',
+            summary: 'El compás flamenco de 12 tiempos (6/8 + 3/4), acentos 3-6-8-10-12 y cuadro comparativo.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <p>
+                  El principal punto de contacto entre estas tres familias estilísticas es el uso del <strong>compás flamenco de 12 tiempos</strong>, caracterizado por la amalgama o alternancia entre ritmos ternarios y binarios (<code>6/8 + 3/4</code>):
+                </p>
+
+                <!-- Esquema visual del reloj/ciclo de 12 tiempos -->
+                <div class="rounded-2xl bg-ink-900 text-ivory p-4">
+                  <div class="flex items-center justify-between text-xs text-stone-300 mb-2.5">
+                    <span class="font-semibold uppercase tracking-wider text-amber-300">Acentuación tradicional de 12 tiempos (6/8 + 3/4)</span>
+                    <span>Acentos: 3 · 6 · 8 · 10 · 12</span>
+                  </div>
+                  <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 text-center font-mono text-xs">
+                    <div class="py-2 rounded-lg bg-white/10 text-stone-300">1</div>
+                    <div class="py-2 rounded-lg bg-white/10 text-stone-300">2</div>
+                    <div class="py-2 rounded-lg bg-burgundy-700 text-white font-bold ring-1 ring-amber-300/70">3</div>
+                    <div class="py-2 rounded-lg bg-white/10 text-stone-300">4</div>
+                    <div class="py-2 rounded-lg bg-white/10 text-stone-300">5</div>
+                    <div class="py-2 rounded-lg bg-burgundy-700 text-white font-bold ring-1 ring-amber-300/70">6</div>
+                    <div class="py-2 rounded-lg bg-white/10 text-stone-300">7</div>
+                    <div class="py-2 rounded-lg bg-burgundy-700 text-white font-bold ring-1 ring-amber-300/70">8</div>
+                    <div class="py-2 rounded-lg bg-white/10 text-stone-300">9</div>
+                    <div class="py-2 rounded-lg bg-burgundy-700 text-white font-bold ring-1 ring-amber-300/70">10</div>
+                    <div class="py-2 rounded-lg bg-white/10 text-stone-300">11</div>
+                    <div class="py-2 rounded-lg bg-amber-500 text-ink-900 font-bold">12</div>
+                  </div>
+                </div>
+
+                <ul class="space-y-2.5 list-disc pl-5">
+                  <li><strong>La Guajira:</strong> Pertenece a los cantes de ida y vuelta (influencia cubana, ligada al punto cubano y la zarzuela). Presenta una alternancia constante entre <code>6/8</code> y <code>3/4</code> con acentuación tradicional en los tiempos <strong>3 - 6 - 8 - 10 - 12</strong>. Su tono e instrumentación son puramente mayores y caribeños (dulces, alegres y coloniales).</li>
+                  <li><strong>La Petenera:</strong> Comparte exactamente la misma estructura métrica y acentuación alternada (<code>6/8 + 3/4</code>, acentos en <strong>3 - 6 - 8 - 10 - 12</strong>) que la guajira y la soleá, pero con un tempo mucho más lento, carácter melancólico y cadencioso, e intervenciones marcadas por la cadencia andaluza.</li>
+                  <li><strong>La Bulería:</strong> Es una invención más moderna y adaptación acelerada derivada de la soleá y vinculada a la petenera (que es mucho más antigua). Utiliza la misma base de 12 tiempos a una velocidad mucho mayor, flexionando dinámicamente el compás para acentuarse tanto en el esquema tradicional de soleá/guajira como en subdivisiones de 3 en 3 (ritmo a contratiempo o «a treses»).</li>
+                </ul>
+
+                <!-- Cuadro Comparativo -->
+                <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                  <table class="min-w-full divide-y divide-stone-200 text-left text-xs sm:text-sm">
+                    <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                      <tr>
+                        <th class="px-4 py-3 font-semibold">Cante / Palo</th>
+                        <th class="px-4 py-3 font-semibold">Compás y Métrica</th>
+                        <th class="px-4 py-3 font-semibold">Carácter y Tempo</th>
+                        <th class="px-4 py-3 font-semibold">Origen / Influencias</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-200 bg-white">
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-3 font-semibold text-burgundy-800">Guajira</td>
+                        <td class="px-4 py-3">Amalgama <code>6/8 + 3/4</code> (Acentos en 3, 6, 8, 10, 12)</td>
+                        <td class="px-4 py-3">Mayor / Festivo, elegante y pausado</td>
+                        <td class="px-4 py-3">Cante de ida y vuelta (Cuba / Andalucía)</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-3 font-semibold text-burgundy-800">Petenera</td>
+                        <td class="px-4 py-3">Amalgama <code>6/8 + 3/4</code> (Acentos en 3, 6, 8, 10, 12)</td>
+                        <td class="px-4 py-3">Menor / Melancólico, místico y pausado</td>
+                        <td class="px-4 py-3">Folclore andaluz / Tradición hispánica</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-3 font-semibold text-burgundy-800">Bulería</td>
+                        <td class="px-4 py-3">Amalgama de 12 tiempos (sincopada y rápida)</td>
+                        <td class="px-4 py-3">Festivo, rápido, flexible y virtuoso</td>
+                        <td class="px-4 py-3">Jerez / Evolución acelerada de la Soleá</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'r-b',
+            badge: 'b',
+            title: 'Comienzo',
+            summary: 'Tético, acéfalo o anacrúsico.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Clasificación del inicio rítmico de la frase u obra: <strong>tético</strong> (coincide con el acento del primer tiempo), <strong>acéfalo</strong> (comienza tras un silencio en el tiempo fuerte) o <strong>anacrúsico</strong> (precedido de una o varias notas antes del primer compás completo).
+              </p>
+            `
+          },
+          {
+            id: 'r-c',
+            badge: 'c',
+            title: 'Final',
+            summary: 'Fuerte, íctico o masculino; débil, posíctico o femenino.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Clasificación de la terminación rítmica: <strong>fuerte, íctico o masculino</strong> (reposa en tiempo fuerte) o <strong>débil, posíctico o femenino</strong> (reposa en tiempo o fracción débil).
+              </p>
+            `
+          },
+          {
+            id: 'r-d',
+            badge: 'd',
+            title: 'Figuras rítmicas más recurrentes',
+            summary: 'Motivos o células rítmicas predominantes y ritmo motor.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificación de las figuras, <strong>motivos o células rítmicas predominantes</strong> (síncopas, contratiempos, tresillos, puntillos, hemiolias) y del <strong>ritmo motor</strong> o pulsación subyacente.
+              </p>
+            `
+          },
+          {
+            id: 'r-e',
+            badge: 'e',
+            title: 'Indicación de tempo y equivalencia a PPM + Contraste de tempo',
+            summary: 'Tabla completa de tempos lentos, moderados y rápidos con equivalencias en PPM/BPM.',
+            html: `
+              <div class="space-y-4 text-sm text-ink-700 leading-relaxed">
+                <p class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-amber-900">
+                  <strong>Nota:</strong> Si no hay indicación expresa, mencionar este hecho y proponer un ejemplo estilísticamente acorde a la obra. Comentar igualmente si existe <strong>contraste de tempo</strong> entre secciones.
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                  <table class="min-w-full divide-y divide-stone-200 text-left text-xs sm:text-sm">
+                    <thead class="bg-ink-800 text-ivory text-xs uppercase tracking-wider">
+                      <tr>
+                        <th class="px-4 py-3 font-semibold">Categoría</th>
+                        <th class="px-4 py-3 font-semibold">Indicación</th>
+                        <th class="px-4 py-3 font-semibold">Equivalencia</th>
+                        <th class="px-4 py-3 font-semibold">Carácter</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-200 bg-white">
+                      <!-- Tempos lentos -->
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold text-burgundy-800 bg-burgundy-50/40" rowspan="4">Tempos lentos</td>
+                        <td class="px-4 py-2.5 font-semibold">Grave</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">20–40 PPM</td>
+                        <td class="px-4 py-2.5">Extremadamente lento y solemne</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Largo</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">40–60 PPM</td>
+                        <td class="px-4 py-2.5">Muy lento y amplio</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Larghetto</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">60–66 PPM</td>
+                        <td class="px-4 py-2.5">Un poco menos lento que el Largo</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Adagio</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">66–76 PPM</td>
+                        <td class="px-4 py-2.5">Lento y majestuoso</td>
+                      </tr>
+                      <!-- Tempos moderados -->
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold text-terracotta-700 bg-amber-50/40" rowspan="4">Tempos moderados</td>
+                        <td class="px-4 py-2.5 font-semibold">Andante</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">76–108 PPM</td>
+                        <td class="px-4 py-2.5">Al ritmo de un paseo tranquilo</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Allegretto</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">98–120 BPM</td>
+                        <td class="px-4 py-2.5">Un poco menos movido que el Allegro</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Andantino</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">80–108 PPM</td>
+                        <td class="px-4 py-2.5">Un poco más vivo que el Andante</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Moderato</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">108–120 PPM</td>
+                        <td class="px-4 py-2.5">Velocidad moderada</td>
+                      </tr>
+                      <!-- Tempos rápidos -->
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold text-ink-900 bg-stone-100/70" rowspan="4">Tempos rápidos</td>
+                        <td class="px-4 py-2.5 font-semibold">Allegro</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">120–156 PPM</td>
+                        <td class="px-4 py-2.5">Rápido, animado y alegre</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Vivace</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">156–176 PPM</td>
+                        <td class="px-4 py-2.5">Muy rápido y con energía</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Presto</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">168–200 PPM</td>
+                        <td class="px-4 py-2.5">Extremadamente rápido</td>
+                      </tr>
+                      <tr class="hover:bg-ivory/70">
+                        <td class="px-4 py-2.5 font-semibold">Prestissimo</td>
+                        <td class="px-4 py-2.5 font-mono text-xs">Más de 200 PPM</td>
+                        <td class="px-4 py-2.5">Lo más rápido posible</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'r-f',
+            badge: 'f',
+            title: 'Explicación de cambios de agógica',
+            summary: 'Ritardando, accelerando, rubato, calderones, a tempo...',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Explicación de los cambios progresivos o puntuales de velocidad y flexibilidad temporal si los hubiere: <em>ritardando</em>, <em>accelerando</em>, <em>rubato</em>, calderones, <em>a tempo</em>, etc.
+              </p>
+            `
+          },
+          {
+            id: 'r-g',
+            badge: 'g',
+            title: 'Signos de repetición y elongación',
+            summary: 'Barras de repetición, casillas, Da Capo, Dal Segno, puntillos, ligaduras, calderones.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Identificación de <strong>signos de repetición</strong> (barras de repetición, casillas de 1.ª y 2.ª vez, <em>Da Capo</em>, <em>Dal Segno</em>) y <strong>signos de prolongación/elongación</strong> (puntillos, ligaduras de prolongación, calderones).
+              </p>
+            `
+          },
+          {
+            id: 'r-h',
+            badge: 'h',
+            title: 'Prosodia y declamación',
+            summary: 'Ajuste rítmico entre acentos prosódicos del texto y acentos métricos del compás.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Observación del <strong>ajuste rítmico</strong> entre los acentos prosódicos naturales del texto hablado y los acentos métricos del compás musical.
+              </p>
+            `
+          }
+        ]
+      },
+
+      /* ===================================================================
+         8. ANÁLISIS TEXTURAL
+         =================================================================== */
+      {
+        id: 'sec-8',
+        number: '8',
+        shortTitle: '8. Textural',
+        title: 'Análisis Textural',
+        subtitle: 'Monofonía, melodía acompañada, homofonía, polifonía, heterofonía y contrastes',
+        notice: 'Si no hay indicación expresa, mencionar este hecho y proponer un ejemplo estilísticamente acorde a la obra.',
+        items: [
+          {
+            id: 'tx-monofonia',
+            badge: '1',
+            title: 'Monofonía (o monodia)',
+            summary: 'Una sola línea melódica sin acompañamiento armónico.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Una sola línea melódica sin acompañamiento armónico (<em>a capella</em> o varias voces al unísono/octava, como en cantes <em>a palo seco</em> o canto llano).
+              </p>
+            `
+          },
+          {
+            id: 'tx-melodia',
+            badge: '2',
+            title: 'Melodía acompañada',
+            summary: 'Voz principal destacada sobre soporte armónico-rítmico subordinado.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Una voz principal destacada sobre un soporte armónico-rítmico subordinado (muy habitual en canción popular y flamenco con guitarra).
+              </p>
+            `
+          },
+          {
+            id: 'tx-homofonia',
+            badge: '3',
+            title: 'Homofonía',
+            summary: 'Varias voces con el mismo ritmo formando bloques acordales.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Varias voces que se mueven con el mismo ritmo (homorritmia) formando bloques acordales compactos.
+              </p>
+            `
+          },
+          {
+            id: 'tx-polifonia',
+            badge: '4',
+            title: 'Polifonía (o contrapunto)',
+            summary: 'Varias líneas melódicas independientes que suenan simultáneamente.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Varias líneas melódicas con independencia rítmica y melódica que suenan simultáneamente (imitativa o libre).
+              </p>
+            `
+          },
+          {
+            id: 'tx-heterofonia',
+            badge: '5',
+            title: 'Heterofonía',
+            summary: 'Variación simultánea de una misma melodía por dos o más voces o instrumentos.',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Variación simultánea (ornamental o rítmica) de una misma melodía por dos o más voces o instrumentos (común en músicas tradicionales).
+              </p>
+            `
+          },
+          {
+            id: 'tx-contraste',
+            badge: '6',
+            title: 'Contraste de textura',
+            summary: 'Cambios texturales entre secciones (ej. a palo seco seguido de acompañamiento).',
+            html: `
+              <p class="text-sm text-ink-700 leading-relaxed">
+                Cambios texturales entre secciones o frases a lo largo de la obra (por ejemplo, pasaje <em>a palo seco</em> en monofonía seguido de entrada de guitarra en melodía acompañada, o contraste solista frente a coro).
+              </p>
+            `
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       UTILIDADES DE NORMALIZACIÓN Y RESALTADO SEGURO
+       ===================================================================== */
+
+    /**
+     * Elimina tildes y pasa a minúsculas para búsquedas flexibles en español.
+     */
+    function normalizeText(str) {
+      return (str || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    /**
+     * Elimina cualquier <mark> previo de resaltado restaurando nodos de texto limpios.
+     */
+    function clearHighlights(root) {
+      const marks = root.querySelectorAll('mark.search-highlight');
+      marks.forEach((mark) => {
+        const parent = mark.parentNode;
+        if (parent) {
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        }
+      });
+    }
+
+    /**
+     * Resalta coincidencias insensibles a tildes dentro de nodos de texto sin alterar etiquetas HTML.
+     * Devuelve el número total de coincidencias encontradas en el contenedor.
+     */
+    function highlightMatchesInElement(element, normalizedQuery) {
+      if (!normalizedQuery) return 0;
+      let matchCount = 0;
+
+      const walker = document.createTreeWalker(
+        element,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parentTag = node.parentNode && node.parentNode.nodeName;
+            if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'MARK') {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      const textNodes = [];
+      let currentNode;
+      while ((currentNode = walker.nextNode())) {
+        textNodes.push(currentNode);
+      }
+
+      textNodes.forEach((node) => {
+        const original = node.nodeValue;
+        // Construir mapeo índice normalizado -> índice original para respetar acentos/diacríticos
+        let normStr = '';
+        const indexMap = [];
+        for (let i = 0; i < original.length; i++) {
+          const chNorm = normalizeText(original[i]);
+          for (let j = 0; j < chNorm.length; j++) {
+            normStr += chNorm[j];
+            indexMap.push(i);
+          }
+        }
+
+        const ranges = [];
+        let startPos = 0;
+        while (true) {
+          const foundIdx = normStr.indexOf(normalizedQuery, startPos);
+          if (foundIdx === -1) break;
+          const origStart = indexMap[foundIdx];
+          const origEnd = indexMap[foundIdx + normalizedQuery.length - 1] + 1;
+          ranges.push([origStart, origEnd]);
+          startPos = foundIdx + normalizedQuery.length;
+        }
+
+        if (ranges.length > 0) {
+          const frag = document.createDocumentFragment();
+          let cursor = 0;
+          ranges.forEach(([start, end]) => {
+            if (start > cursor) {
+              frag.appendChild(document.createTextNode(original.slice(cursor, start)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight bg-amber-200/90 text-ink-900 rounded px-0.5 font-semibold';
+            mark.textContent = original.slice(start, end);
+            frag.appendChild(mark);
+            cursor = end;
+            matchCount++;
+          });
+          if (cursor < original.length) {
+            frag.appendChild(document.createTextNode(original.slice(cursor)));
+          }
+          node.parentNode.replaceChild(frag, node);
+        }
+      });
+
+      return matchCount;
+    }
+
+    /* =====================================================================
+       RENDERIZADO DEL DOM Y GESTIÓN DE ACORDEONES
+       ===================================================================== */
+
+    // Almacena los IDs abiertos antes de iniciar una búsqueda para restaurarlos al limpiar
+    let savedOpenStateBeforeSearch = null;
+    let isSearchActive = false;
+
+    /**
+     * Cambia el estado visual y accesible (abierto/cerrado) de una tarjeta desplegable.
+     */
+    function setCardOpen(cardEl, open) {
+      if (!cardEl) return;
+      const isOpen = Boolean(open);
+      cardEl.dataset.open = isOpen ? 'true' : 'false';
+      cardEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+      const panel = cardEl.querySelector('.accordion-panel');
+      const chevron = cardEl.querySelector('.accordion-chevron');
+      const summary = cardEl.querySelector('.accordion-summary');
+      const badge = cardEl.querySelector('.accordion-badge');
+
+      if (isOpen) {
+        cardEl.classList.add('border-burgundy-700/45', 'shadow-md', 'ring-1', 'ring-burgundy-700/10');
+        cardEl.classList.remove('border-stone-200/90', 'shadow-sm');
+        panel.classList.remove('grid-rows-[0fr]');
+        panel.classList.add('grid-rows-[1fr]');
+        chevron.classList.add('rotate-180', 'text-burgundy-700', 'bg-burgundy-50');
+        chevron.classList.remove('text-stone-400', 'bg-stone-100');
+        if (summary) summary.classList.add('opacity-70');
+        if (badge) {
+          badge.classList.add('bg-burgundy-700', 'text-ivory');
+          badge.classList.remove('bg-parchment', 'text-burgundy-800');
+        }
+      } else {
+        cardEl.classList.remove('border-burgundy-700/45', 'shadow-md', 'ring-1', 'ring-burgundy-700/10');
+        cardEl.classList.add('border-stone-200/90', 'shadow-sm');
+        panel.classList.add('grid-rows-[0fr]');
+        panel.classList.remove('grid-rows-[1fr]');
+        chevron.classList.remove('rotate-180', 'text-burgundy-700', 'bg-burgundy-50');
+        chevron.classList.add('text-stone-400', 'bg-stone-100');
+        if (summary) summary.classList.remove('opacity-70');
+        if (badge) {
+          badge.classList.remove('bg-burgundy-700', 'text-ivory');
+          badge.classList.add('bg-parchment', 'text-burgundy-800');
+        }
+      }
+    }
+
+    /**
+     * Actualiza el contador global y los contadores por sección de tarjetas abiertas.
+     */
+    function updateCounters() {
+      const allCards = document.querySelectorAll('.accordion-card');
+      let globalOpen = 0;
+
+      allCards.forEach((card) => {
+        if (card.dataset.open === 'true' && !card.classList.contains('hidden')) {
+          globalOpen++;
+        }
+      });
+
+      const globalCounterEl = document.getElementById('global-open-counter');
+      if (globalCounterEl) {
+        globalCounterEl.textContent = `${globalOpen} / ${allCards.length}`;
+      }
+
+      SECTIONS_DATA.forEach((sec) => {
+        const secEl = document.getElementById(sec.id);
+        if (!secEl) return;
+        const cards = secEl.querySelectorAll('.accordion-card');
+        const openCount = Array.from(cards).filter((c) => c.dataset.open === 'true').length;
+        const badgeEl = secEl.querySelector('.section-open-badge');
+        if (badgeEl) {
+          badgeEl.textContent = `${openCount}/${cards.length} desplegados`;
+        }
+      });
+    }
+
+    /**
+     * Construye toda la interfaz: navegación móvil, barra lateral desktop y las 8 secciones.
+     */
+    function renderApp() {
+      const sectionsContainer = document.getElementById('sections-container');
+      const desktopNav = document.getElementById('desktop-sidebar-nav');
+      const mobilePills = document.getElementById('mobile-nav-pills');
+
+      // 1. Elementos de navegación: Criterios iniciales + 8 secciones
+      const navItems = [
+        { id: 'criterios', label: 'Criterios', fullLabel: 'Criterios previos', count: null },
+        ...SECTIONS_DATA.map((s) => ({
+          id: s.id,
+          label: s.shortTitle,
+          fullLabel: `${s.number}. ${s.title}`,
+          count: s.items.length
+        }))
+      ];
+
+      desktopNav.innerHTML = navItems
+        .map(
+          (item) => `
+          <a
+            href="#${item.id}"
+            data-nav-target="${item.id}"
+            class="desktop-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-ink-700 hover:bg-parchment hover:text-burgundy-800 transition-colors"
+          >
+            <span class="truncate">${item.fullLabel}</span>
+            ${
+              item.count !== null
+                ? `<span class="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-500">${item.count}</span>`
+                : `<span class="ml-2 w-2 h-2 rounded-full bg-burgundy-700 shrink-0"></span>`
+            }
+          </a>
+        `
+        )
+        .join('');
+
+      mobilePills.innerHTML = navItems
+        .map(
+          (item) => `
+          <a
+            href="#${item.id}"
+            data-nav-target="${item.id}"
+            class="mobile-nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-ink-700 border border-stone-200 hover:border-burgundy-300 hover:text-burgundy-800 transition"
+          >
+            ${item.label}
+          </a>
+        `
+        )
+        .join('');
+
+      // 2. Renderizar las 8 grandes secciones con sus tarjetas desplegables
+      sectionsContainer.innerHTML = SECTIONS_DATA.map((section) => {
+        const noticeHtml = section.notice
+          ? `
+            <div class="section-notice searchable-block flex items-start gap-3 rounded-2xl bg-amber-50/90 border border-amber-300/80 px-4 py-3.5 text-sm text-amber-950 shadow-sm">
+              <svg class="w-5 h-5 text-terracotta-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+              </svg>
+              <div>
+                <span class="font-bold text-terracotta-700 uppercase text-[11px] tracking-wider block mb-0.5">Aviso importante</span>
+                <p class="leading-relaxed font-medium">${section.notice}</p>
+              </div>
+            </div>
+          `
+          : '';
+
+        const cardsHtml = section.items
+          .map(
+            (item) => `
+            <article
+              id="card-${item.id}"
+              data-card-id="${item.id}"
+              data-section-id="${section.id}"
+              data-open="false"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              class="accordion-card group rounded-2xl bg-white border border-stone-200/90 shadow-sm hover:border-burgundy-700/40 hover:shadow-md transition-all duration-200 cursor-pointer select-text focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
+            >
+              <!-- Cabecera siempre visible del cuadro -->
+              <div class="p-4 sm:p-5 flex items-start justify-between gap-3 sm:gap-4">
+                <div class="flex items-start gap-3 sm:gap-3.5 min-w-0">
+                  <span class="accordion-badge shrink-0 inline-flex items-center justify-center min-w-[2.1rem] h-8 px-2 rounded-xl bg-parchment text-burgundy-800 text-xs font-bold tracking-tight transition-colors">
+                    ${item.badge}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="searchable-text font-semibold text-ink-900 text-sm sm:text-base leading-snug group-hover:text-burgundy-800 transition-colors">
+                      ${item.title}
+                    </h3>
+                    <p class="accordion-summary searchable-text mt-1 text-xs sm:text-sm text-stone-500 leading-relaxed transition-opacity">
+                      ${item.summary}
+                    </p>
+                  </div>
+                </div>
+                <span class="accordion-chevron shrink-0 w-8 h-8 rounded-xl bg-stone-100 text-stone-400 group-hover:text-burgundy-700 group-hover:bg-burgundy-50 flex items-center justify-center transition-all duration-300 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Panel desplegable suavemente animado con CSS Grid -->
+              <div class="accordion-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                <div class="overflow-hidden">
+                  <div class="searchable-text px-4 sm:px-5 pb-5 pt-3 border-t border-stone-100">
+                    ${item.html}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+
+        return `
+          <section
+            id="${section.id}"
+            data-section-id="${section.id}"
+            class="analysis-section scroll-mt-36 lg:scroll-mt-24 space-y-4"
+          >
+            <!-- Encabezado de sección + controles rápidos por sección -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b-2 border-stone-200/90">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-ink-800 text-ivory font-serif text-lg sm:text-xl font-bold flex items-center justify-center shrink-0 shadow-sm">
+                  ${section.number}
+                </div>
+                <div>
+                  <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 leading-tight">
+                    ${section.number}. ${section.title}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-stone-500 mt-0.5">${section.subtitle}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-start sm:self-end shrink-0">
+                <span class="section-open-badge text-[11px] font-medium text-stone-500 mr-1">
+                  0/${section.items.length} desplegados
+                </span>
+                <button
+                  type="button"
+                  data-section-action="expand"
+                  data-target-section="${section.id}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-burgundy-50 text-burgundy-800 border border-burgundy-200/80 hover:bg-burgundy-100 active:scale-95 transition"
+                >
+                  Desplegar
+                </button>
+                <button
+                  type="button"
+                  data-section-action="collapse"
+                  data-target-section="${section.id}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink-700 border border-stone-300 hover:bg-stone-100 active:scale-95 transition"
+                >
+                  Contraer
+                </button>
+              </div>
+            </div>
+
+            ${noticeHtml}
+
+            <!-- Lista de cuadros desplegables -->
+            <div class="space-y-3">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      updateCounters();
+    }
+
+    /* =====================================================================
+       EVENTOS DE INTERACCIÓN (CLIC EN CUADROS, BOTONES Y BUSCADOR)
+       ===================================================================== */
+
+    function bindEvents() {
+      const container = document.getElementById('sections-container');
+
+      // 1. Delegación de clic en cualquier parte de la tarjeta desplegable
+      container.addEventListener('click', (event) => {
+        // Ignorar si el usuario pulsó un botón de acción de sección
+        const sectionBtn = event.target.closest('button[data-section-action]');
+        if (sectionBtn) {
+          const action = sectionBtn.dataset.sectionAction;
+          const targetId = sectionBtn.dataset.targetSection;
+          const secEl = document.getElementById(targetId);
+          if (secEl) {
+            const shouldOpen = action === 'expand';
+            secEl.querySelectorAll('.accordion-card').forEach((card) => {
+              if (!card.classList.contains('hidden')) {
+                setCardOpen(card, shouldOpen);
+              }
+            });
+            updateCounters();
+          }
+          return;
+        }
+
+        const card = event.target.closest('.accordion-card');
+        if (!card) return;
+
+        // Permitir al usuario seleccionar/copiar texto sin que se cierre el cuadro al soltar el ratón
+        const selection = window.getSelection ? window.getSelection().toString().trim() : '';
+        if (selection.length > 0) return;
+
+        const currentlyOpen = card.dataset.open === 'true';
+        setCardOpen(card, !currentlyOpen);
+        updateCounters();
+      });
+
+      // Soporte de teclado (Enter / Espacio) en tarjetas
+      container.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const card = event.target.closest('.accordion-card');
+        if (!card || event.target !== card) return;
+        event.preventDefault();
+        const currentlyOpen = card.dataset.open === 'true';
+        setCardOpen(card, !currentlyOpen);
+        updateCounters();
+      });
+
+      // 2. Botones globales Desplegar todo / Contraer todo
+      function toggleAllCards(open) {
+        document.querySelectorAll('.accordion-card').forEach((card) => {
+          if (!card.classList.contains('hidden')) {
+            setCardOpen(card, open);
+          }
+        });
+        updateCounters();
+      }
+
+      ['btn-expand-all', 'btn-expand-all-mobile'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => toggleAllCards(true));
+      });
+
+      ['btn-collapse-all', 'btn-collapse-all-mobile'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => toggleAllCards(false));
+      });
+
+      // 3. Buscador en tiempo real
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('btn-clear-search');
+      const resetLink = document.getElementById('btn-reset-search-link');
+      const emptyClearBtn = document.getElementById('btn-empty-clear');
+
+      let searchTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          performSearch(searchInput.value);
+        }, 120);
+      });
+
+      function clearSearch() {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      }
+
+      clearBtn.addEventListener('click', clearSearch);
+      resetLink.addEventListener('click', clearSearch);
+      emptyClearBtn.addEventListener('click', clearSearch);
+    }
+
+    /**
+     * Filtra tarjetas, resalta coincidencias y despliega automáticamente los cuadros coincidentes.
+     */
+    function performSearch(rawQuery) {
+      const query = (rawQuery || '').trim();
+      const normQuery = normalizeText(query);
+
+      const clearBtn = document.getElementById('btn-clear-search');
+      const statusBox = document.getElementById('search-status');
+      const statusText = document.getElementById('search-status-text');
+      const emptyState = document.getElementById('empty-search-state');
+      const criteriosSection = document.getElementById('criterios');
+      const sectionsContainer = document.getElementById('sections-container');
+
+      // Limpiar resaltados previos
+      clearHighlights(criteriosSection);
+      clearHighlights(sectionsContainer);
+
+      if (!normQuery) {
+        clearBtn.classList.add('hidden');
+        statusBox.classList.add('hidden');
+        emptyState.classList.add('hidden');
+        criteriosSection.classList.remove('hidden');
+
+        // Restaurar visibilidad y estado previo a la búsqueda
+        document.querySelectorAll('.analysis-section').forEach((sec) => sec.classList.remove('hidden'));
+        document.querySelectorAll('.accordion-card').forEach((card) => {
+          card.classList.remove('hidden');
+          if (isSearchActive && savedOpenStateBeforeSearch !== null) {
+            setCardOpen(card, savedOpenStateBeforeSearch.has(card.dataset.cardId));
+          }
+        });
+
+        isSearchActive = false;
+        savedOpenStateBeforeSearch = null;
+        updateCounters();
+        return;
+      }
+
+      // Guardar estado abierto justo antes de entrar en modo búsqueda
+      if (!isSearchActive) {
+        savedOpenStateBeforeSearch = new Set();
+        document.querySelectorAll('.accordion-card').forEach((card) => {
+          if (card.dataset.open === 'true') {
+            savedOpenStateBeforeSearch.add(card.dataset.cardId);
+          }
+        });
+        isSearchActive = true;
+      }
+
+      clearBtn.classList.remove('hidden');
+      statusBox.classList.remove('hidden');
+
+      let totalMatches = 0;
+      let matchingCardsCount = 0;
+      let visibleSectionsCount = 0;
+
+      // Comprobar bloque inicial de Criterios
+      const criteriosText = normalizeText(criteriosSection.textContent);
+      if (criteriosText.includes(normQuery)) {
+        criteriosSection.classList.remove('hidden');
+        const cMatches = highlightMatchesInElement(
+          criteriosSection.querySelector('.searchable-block'),
+          normQuery
+        );
+        totalMatches += cMatches;
+        visibleSectionsCount++;
+      } else {
+        criteriosSection.classList.add('hidden');
+      }
+
+      // Comprobar cada una de las 8 secciones y sus tarjetas
+      document.querySelectorAll('.analysis-section').forEach((secEl) => {
+        const noticeEl = secEl.querySelector('.section-notice');
+        let sectionHasMatch = false;
+
+        if (noticeEl && normalizeText(noticeEl.textContent).includes(normQuery)) {
+          totalMatches += highlightMatchesInElement(noticeEl, normQuery);
+          sectionHasMatch = true;
+        }
+
+        const cards = secEl.querySelectorAll('.accordion-card');
+        cards.forEach((card) => {
+          const cardNormText = normalizeText(card.textContent);
+          if (cardNormText.includes(normQuery)) {
+            card.classList.remove('hidden');
+            setCardOpen(card, true); // Desplegar automáticamente al coincidir
+            card.querySelectorAll('.searchable-text').forEach((block) => {
+              totalMatches += highlightMatchesInElement(block, normQuery);
+            });
+            matchingCardsCount++;
+            sectionHasMatch = true;
+          } else {
+            card.classList.add('hidden');
+            setCardOpen(card, false);
+          }
+        });
+
+        if (sectionHasMatch) {
+          secEl.classList.remove('hidden');
+          visibleSectionsCount++;
+        } else {
+          secEl.classList.add('hidden');
+        }
+      });
+
+      if (visibleSectionsCount === 0) {
+        emptyState.classList.remove('hidden');
+        statusText.textContent = `0 resultados para «${query}»`;
+      } else {
+        emptyState.classList.add('hidden');
+        const cardWord = matchingCardsCount === 1 ? 'cuadro desplegado' : 'cuadros desplegados';
+        const matchWord = totalMatches === 1 ? 'coincidencia' : 'coincidencias';
+        statusText.textContent = `${totalMatches} ${matchWord} en ${matchingCardsCount} ${cardWord} para «${query}»`;
+      }
+
+      updateCounters();
+    }
+
+    /**
+     * Observador de scroll para resaltar la sección activa en el índice lateral y móvil.
+     */
+    function setupScrollSpy() {
+      const observedSections = document.querySelectorAll('#criterios, .analysis-section');
+      const desktopLinks = document.querySelectorAll('.desktop-nav-link');
+      const mobilePills = document.querySelectorAll('.mobile-nav-pill');
+
+      function setActiveNav(sectionId) {
+        desktopLinks.forEach((link) => {
+          const active = link.dataset.navTarget === sectionId;
+          link.classList.toggle('bg-burgundy-50', active);
+          link.classList.toggle('text-burgundy-800', active);
+          link.classList.toggle('font-bold', active);
+        });
+
+        mobilePills.forEach((pill) => {
+          const active = pill.dataset.navTarget === sectionId;
+          pill.classList.toggle('bg-burgundy-700', active);
+          pill.classList.toggle('text-ivory', active);
+          pill.classList.toggle('border-burgundy-700', active);
+          pill.classList.toggle('bg-white', !active);
+          pill.classList.toggle('text-ink-700', !active);
+          pill.classList.toggle('border-stone-200', !active);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveNav(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+        );
+
+        observedSections.forEach((sec) => observer.observe(sec));
+      }
+
+      setActiveNav('criterios');
+    }
+
+    /* =====================================================================
+       INICIALIZACIÓN SEGURA
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderApp();
+        bindEvents();
+        setupScrollSpy();
+      } catch (error) {
+        console.error('Error al inicializar el esquema de análisis musical:', error);
+      }
+    });
+  </script>
+</body>
+</html>
